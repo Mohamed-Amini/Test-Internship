@@ -492,3 +492,27 @@ describe('cleanup', () => {
     expect(tasks.store.get().tasks).toHaveLength(4);
   });
 });
+
+describe('language switch', () => {
+  it('toggles between English and Russian and updates task rows and static copy', () => {
+    const { locale } = seeded();
+
+    expect(locale.get()).toBe('en');
+    expect(text('[data-action="toggle-locale"]')).toBe('RU');
+
+    click(node('[data-action="toggle-locale"]'));
+
+    expect(locale.get()).toBe('ru');
+    expect(document.documentElement.lang).toBe('ru');
+    expect(text('.board__title')).toBe('Доброе утро');
+    expect(text('[data-action="toggle-locale"]')).toBe('EN');
+    expect(part(rowOf('Reply to the recruiter'), '.task__meta').textContent).toContain('Работа');
+
+    click(node('[data-action="toggle-locale"]'));
+
+    expect(locale.get()).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
+    expect(text('.board__title')).toBe('Good morning');
+    expect(part(rowOf('Reply to the recruiter'), '.task__meta').textContent).toContain('Work');
+  });
+});
