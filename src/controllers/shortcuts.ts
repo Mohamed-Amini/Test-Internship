@@ -33,7 +33,9 @@ export function bindShortcuts({ app, tasks, signal }: Context): void {
       }
 
       const undo =
-        (event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z';
+        (event.ctrlKey || event.metaKey) &&
+        !event.shiftKey &&
+        (event.code === 'KeyZ' || event.key.toLowerCase() === 'z');
       if (undo && tasks.store.get().undo !== null) {
         event.preventDefault();
         tasks.undoRemove();

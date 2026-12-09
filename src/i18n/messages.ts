@@ -22,6 +22,9 @@ export interface Messages {
   readonly dateLocale: string;
   readonly skipToTasks: string;
   readonly sidebarLabel: string;
+  readonly navLabel: string;
+  readonly filterBarLabel: string;
+  readonly overviewLabel: string;
   readonly listsHeading: string;
   readonly allTasks: string;
   readonly activeSrSuffix: string;
@@ -71,6 +74,9 @@ export const messages: Readonly<Record<Locale, Messages>> = {
     dateLocale: 'ru-RU',
     skipToTasks: 'Перейти к задачам',
     sidebarLabel: 'Списки',
+    navLabel: 'Списки задач',
+    filterBarLabel: 'Показать задачи',
+    overviewLabel: 'Обзор',
     listsHeading: 'Списки',
     allTasks: 'Все задачи',
     activeSrSuffix: ' активных',
@@ -147,7 +153,10 @@ export const messages: Readonly<Record<Locale, Messages>> = {
       if (percent === 100) {
         return 'Отличная работа';
       }
-      return percent >= 50 ? 'Больше половины' : 'Хорошее начало';
+      if (percent === 50) {
+        return 'Половина пути';
+      }
+      return percent > 50 ? 'Больше половины' : 'Хорошее начало';
     },
     upNextEmpty(totalTasks) {
       return totalTasks === 0 ? 'Пока ничего не запланировано.' : 'Всё выполнено. Хорошего дня.';
@@ -178,6 +187,9 @@ export const messages: Readonly<Record<Locale, Messages>> = {
     dateLocale: 'en-GB',
     skipToTasks: 'Skip to tasks',
     sidebarLabel: 'Lists',
+    navLabel: 'Task lists',
+    filterBarLabel: 'Show tasks',
+    overviewLabel: 'Overview',
     listsHeading: 'Lists',
     allTasks: 'All tasks',
     activeSrSuffix: ' active',
@@ -253,7 +265,10 @@ export const messages: Readonly<Record<Locale, Messages>> = {
       if (percent === 100) {
         return 'Nicely done';
       }
-      return percent >= 50 ? 'More than halfway' : 'Just getting started';
+      if (percent === 50) {
+        return 'Halfway there';
+      }
+      return percent > 50 ? 'More than halfway' : 'Just getting started';
     },
     upNextEmpty(totalTasks) {
       return totalTasks === 0 ? 'Nothing planned yet.' : 'Nothing left. Enjoy the day.';

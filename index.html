@@ -11,12 +11,12 @@
   <body>
     <div class="app" data-slot="app">
       <a class="skip-link" href="#main">Skip to tasks</a>
-      <aside class="surface sidebar" aria-label="Lists">
+      <aside class="surface sidebar" aria-label="Списки">
         <p class="logo logo--small sidebar__brand">
           <span data-logo-mark></span>
           <span class="logo__name">Daylist</span>
         </p>
-        <nav class="sidebar__nav" aria-label="Task lists">
+        <nav class="sidebar__nav" aria-label="Списки задач">
           <ul class="nav" role="list" data-slot="nav-all"></ul>
           <p class="sidebar__label" id="lists-label">Lists</p>
           <ul class="nav" role="list" aria-labelledby="lists-label" data-slot="nav-lists"></ul>
@@ -89,7 +89,7 @@
         </form>
         <p class="board__error" role="alert" data-slot="composer-error"></p>
 
-        <div class="segmented" role="group" aria-label="Show tasks" data-slot="filter"></div>
+        <div class="segmented" role="group" aria-label="Показать задачи" data-slot="filter"></div>
 
         <section class="board__list" aria-labelledby="list-title">
           <h2 class="board__list-title" id="list-title" data-slot="list-title"></h2>
@@ -99,7 +99,7 @@
         <noscript><p class="board__error">Daylist needs JavaScript to run.</p></noscript>
       </main>
 
-      <aside class="insights" aria-label="Overview">
+      <aside class="insights" aria-label="Обзор">
         <section class="surface surface--summary insight" aria-labelledby="today-title">
           <h2 class="insight__title" id="today-title">Today</h2>
           <div class="progress">

@@ -5,7 +5,9 @@
   display: flex;
   flex-direction: column;
   gap: a.space(1);
+  align-self: start;
   min-height: 0;
+  max-height: 100%;
   padding: 18px 14px;
   overflow: auto;
 
