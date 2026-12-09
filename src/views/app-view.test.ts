@@ -1,33 +1,13 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import indexHtml from '../../index.html?raw';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { defaultFilter } from '../domain/selectors';
 import { maxTitleLength } from '../domain/task';
-import { defaultFilter, type TaskFilter } from '../domain/selectors';
-import { createStore, type Store } from '../lib/store';
-import { createTaskStore, type TaskStore } from '../state/task-store';
-import { mountApp } from './app-view';
+import { mountPage, type Page } from '../test-support/page';
 
-interface Harness {
-  readonly tasks: TaskStore;
-  readonly filter: Store<TaskFilter>;
-}
+let current: Page | undefined;
 
-function mount(now = new Date(2026, 11, 10, 9, 30)): Harness {
-  const page = new DOMParser().parseFromString(indexHtml, 'text/html');
-  page.querySelectorAll('script').forEach((script) => {
-    script.remove();
-  });
-  document.body.innerHTML = page.body.innerHTML;
-
-  let counter = 0;
-  const tasks = createTaskStore({
-    storage: localStorage,
-    now: () => 1000,
-    newId: () => `id-${String((counter += 1))}`,
-  });
-  const filter = createStore(defaultFilter);
-
-  mountApp({ tasks, filter, now: () => now });
-  return { tasks, filter };
+function mount(now?: Date): Page {
+  current = mountPage(now);
+  return current;
 }
 
 const text = (selector: string): string =>
@@ -37,6 +17,11 @@ const titles = (): string[] => all('.task__title').map((node) => node.textConten
 
 beforeEach(() => {
   localStorage.clear();
+});
+
+afterEach(() => {
+  current?.dispose();
+  current = undefined;
 });
 
 describe('page skeleton', () => {
@@ -117,7 +102,7 @@ describe('with no tasks', () => {
 });
 
 describe('with tasks', () => {
-  function withTasks(): Harness {
+  function withTasks(): Page {
     const harness = mount();
     harness.tasks.add('Book a dentist', 'health');
     harness.tasks.add('Finish the report', 'study');
