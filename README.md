@@ -2,7 +2,20 @@
 
 A calm to-do list: add tasks, tick them off, delete them, and they are still there after a refresh.
 
-Work in progress. The interface and features land in small pull requests.
+Live demo: https://mohamed-amini.github.io/Test-Internship/
+
+## Features
+
+- Add tasks with a category (`Personal`, `Work`, `Study`, `Health`), or press `/` to jump straight to the composer
+- Mark tasks done, filter by `All` / `Active` / `Done` or by category, and search live
+- Click any task title to rename it inline (`Enter` to save, `Esc` to cancel)
+- Delete tasks with a 6-second Undo toast (`Ctrl+Z` / `Cmd+Z` also undoes)
+- Persists locally in `localStorage` under `daylist:tasks` (no login or backend required)
+
+## AI tools used
+
+- **Claude Code** and **Antigravity**: used for UI/design iteration, scaffolding strict TypeScript + SCSS/BEM modules, writing unit/interaction tests, and verifying responsive layouts and accessibility in a headless browser.
+- Every pull request was split into small logical commits, reviewed diff-by-diff, and gated on local checks (`npm run check`) and GitHub Actions CI.
 
 ## Stack
 
