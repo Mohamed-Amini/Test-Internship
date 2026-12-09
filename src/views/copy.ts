@@ -59,7 +59,7 @@ export function emptyState(filter: TaskFilter, totalTasks: number): EmptyState {
   }
   if (totalTasks === 0) {
     return {
-      icon: 'sun',
+      icon: 'list-check',
       title: 'A fresh page',
       text: 'Add your first task and it will show up here.',
     };
@@ -72,7 +72,7 @@ export function emptyState(filter: TaskFilter, totalTasks: number): EmptyState {
     };
   }
   if (filter.status === 'active') {
-    return { icon: 'confetti', title: 'All caught up', text: `Nothing left to do${list}.` };
+    return { icon: 'circle-check', title: 'All caught up', text: `Nothing left to do${list}.` };
   }
   return {
     icon: 'list-check',
