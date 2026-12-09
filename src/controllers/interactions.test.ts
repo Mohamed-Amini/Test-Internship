@@ -464,6 +464,11 @@ describe('keyboard shortcuts', () => {
     click(part(rowOf('Call grandma'), '.task__delete'));
     press(document.body, 'Z', { metaKey: true });
     expect(tasks.store.get().tasks).toHaveLength(4);
+
+    click(part(rowOf('Book a dentist'), '.task__delete'));
+    expect(tasks.store.get().tasks).toHaveLength(3);
+    press(document.body, 'я', { ctrlKey: true, code: 'KeyZ' });
+    expect(tasks.store.get().tasks).toHaveLength(4);
   });
 
   it('leaves Ctrl+Z to the browser when there is nothing to undo or while typing', () => {
