@@ -1,0 +1,26 @@
+@use '../abstracts' as a;
+
+.logo {
+  display: inline-flex;
+  gap: a.space(4);
+  align-items: center;
+
+  &__mark {
+    flex: none;
+    width: 76px;
+    height: auto;
+    color: a.palette('coral-deep');
+
+    @include a.respond('phone') {
+      width: 60px;
+    }
+  }
+
+  &__name {
+    @include a.text-style('display');
+
+    @include a.respond('phone') {
+      font-size: 32px;
+    }
+  }
+}

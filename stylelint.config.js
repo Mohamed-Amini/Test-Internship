@@ -23,5 +23,9 @@ export default {
       files: ['src/styles/base/**/*.scss'],
       rules: { 'selector-max-type': null },
     },
+    {
+      files: ['src/styles/abstracts/_tokens.scss'],
+      rules: { 'scss/dollar-variable-empty-line-before': null },
+    },
   ],
 };

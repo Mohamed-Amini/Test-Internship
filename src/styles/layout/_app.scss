@@ -1,0 +1,20 @@
+@use '../abstracts' as a;
+
+.app {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: a.space(4);
+
+  &__card {
+    padding: a.space(8) a.space(10);
+    text-align: center;
+  }
+
+  &__lead {
+    @include a.text-style('body');
+
+    margin-top: a.space(2);
+    color: a.palette('ink-soft');
+  }
+}

@@ -1,0 +1,19 @@
+@use 'sass:color';
+@use '../abstracts' as a;
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background: url('../../assets/bg-sunset.webp') center 45% / cover no-repeat;
+}
+
+body::after {
+  background: color.change(a.palette('overlay'), $alpha: 0.22);
+}
