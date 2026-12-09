@@ -41,6 +41,15 @@ function renderStaticCopy(app: HTMLElement, currentLocale: Locale, today: Date):
   const sidebar = app.querySelector<HTMLElement>('.sidebar');
   sidebar?.setAttribute('aria-label', dict.sidebarLabel);
 
+  const nav = app.querySelector<HTMLElement>('.sidebar__nav');
+  nav?.setAttribute('aria-label', dict.navLabel);
+
+  const filterBar = app.querySelector<HTMLElement>('.segmented');
+  filterBar?.setAttribute('aria-label', dict.filterBarLabel);
+
+  const overview = app.querySelector<HTMLElement>('.insights');
+  overview?.setAttribute('aria-label', dict.overviewLabel);
+
   const listsLabel = app.querySelector<HTMLElement>('#lists-label');
   if (listsLabel !== null) {
     listsLabel.textContent = dict.listsHeading;

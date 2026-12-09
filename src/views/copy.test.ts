@@ -63,7 +63,10 @@ describe('progress copy', () => {
   it('encourages according to progress', () => {
     expect(progressHeadline(summary(2, 5), 'en')).toBe('2 of 5 done');
     expect(progressNote(summary(1, 5), 'en')).toBe('Just getting started');
+    expect(progressNote(summary(1, 2), 'en')).toBe('Halfway there');
     expect(progressNote(summary(3, 5), 'en')).toBe('More than halfway');
+    expect(progressNote(summary(1, 2), 'ru')).toBe('Половина пути');
+    expect(progressNote(summary(3, 5), 'ru')).toBe('Больше половины');
   });
 });
 

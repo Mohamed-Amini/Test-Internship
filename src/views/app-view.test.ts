@@ -231,5 +231,12 @@ describe('locale', () => {
     expect(text('.board__title')).toBe('Доброе утро');
     expect(text('[data-list="all"] .nav__label')).toBe('Все задачи');
     expect(text('[data-action="toggle-locale"]')).toBe('EN');
+    expect(document.querySelector('.sidebar__nav')?.getAttribute('aria-label')).toBe(
+      'Списки задач',
+    );
+    expect(document.querySelector('.segmented')?.getAttribute('aria-label')).toBe(
+      'Показать задачи',
+    );
+    expect(document.querySelector('.insights')?.getAttribute('aria-label')).toBe('Обзор');
   });
 });
