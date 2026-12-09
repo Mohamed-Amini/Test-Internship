@@ -1,16 +1,20 @@
 import type { RemovedTask } from '../domain/tasks';
+import { defaultLocale, type Locale } from '../i18n/locale';
+import { messages } from '../i18n/messages';
+import type { Store } from '../lib/store';
 import type { TaskStore } from '../state/task-store';
 import { el } from '../ui/dom';
 
 export interface ToastOptions {
   readonly container: HTMLElement;
   readonly tasks: TaskStore;
+  readonly locale?: Store<Locale>;
   readonly delay?: number;
 }
 
 const fadeOut = 250;
 
-export function mountToast({ container, tasks, delay = 6000 }: ToastOptions): () => void {
+export function mountToast({ container, tasks, locale, delay = 6000 }: ToastOptions): () => void {
   const abort = new AbortController();
   let shown: RemovedTask | null = null;
   let dismissTimer: ReturnType<typeof setTimeout> | undefined;
@@ -18,12 +22,13 @@ export function mountToast({ container, tasks, delay = 6000 }: ToastOptions): ()
 
   const show = (): void => {
     clearTimeout(clearTimer);
+    const dict = messages[locale?.get() ?? defaultLocale];
     container.replaceChildren(
-      el('span', { className: 'toast__text' }, 'Task deleted'),
+      el('span', { className: 'toast__text' }, dict.toastDeleted),
       el(
         'button',
         { className: 'toast__undo', attrs: { type: 'button', 'data-action': 'undo' } },
-        'Undo',
+        dict.toastUndo,
       ),
     );
     container.classList.add('toast--visible');
@@ -36,7 +41,7 @@ export function mountToast({ container, tasks, delay = 6000 }: ToastOptions): ()
     }, fadeOut);
   };
 
-  const unsubscribe = tasks.store.subscribe(({ undo }) => {
+  const unsubscribeTasks = tasks.store.subscribe(({ undo }) => {
     if (undo === shown) {
       return;
     }
@@ -51,6 +56,12 @@ export function mountToast({ container, tasks, delay = 6000 }: ToastOptions): ()
     dismissTimer = setTimeout(() => {
       tasks.dismissUndo();
     }, delay);
+  });
+
+  const unsubscribeLocale = locale?.subscribe(() => {
+    if (shown !== null) {
+      show();
+    }
   });
 
   container.addEventListener(
@@ -68,7 +79,8 @@ export function mountToast({ container, tasks, delay = 6000 }: ToastOptions): ()
 
   return () => {
     abort.abort();
-    unsubscribe();
+    unsubscribeTasks();
+    unsubscribeLocale?.();
     clearTimeout(dismissTimer);
     clearTimeout(clearTimer);
   };

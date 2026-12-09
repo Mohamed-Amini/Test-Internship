@@ -1,8 +1,10 @@
 import { bindInteractions } from '../controllers/bind';
 import { filterTasks, statusCounts, summarize, upNext, type TaskFilter } from '../domain/selectors';
+import { defaultLocale, type Locale } from '../i18n/locale';
+import { messages } from '../i18n/messages';
 import { createStore, type Store } from '../lib/store';
 import type { TaskStore } from '../state/task-store';
-import { slot } from '../ui/dom';
+import { el, slot } from '../ui/dom';
 import { mountIcons } from '../ui/icons';
 import { mountLogos } from '../ui/logo';
 import { renderComposerLists, renderFilterBar, renderTaskBody } from './board-view';
@@ -16,6 +18,7 @@ import { mountToast } from './toast';
 export interface AppOptions {
   readonly tasks: TaskStore;
   readonly filter: Store<TaskFilter>;
+  readonly locale?: Store<Locale>;
   readonly root?: ParentNode;
   readonly now?: () => Date;
 }
@@ -26,9 +29,103 @@ function isoDate(date: Date): string {
   return `${String(date.getFullYear())}-${month}-${day}`;
 }
 
+function renderStaticCopy(app: HTMLElement, currentLocale: Locale, today: Date): void {
+  const dict = messages[currentLocale];
+  app.ownerDocument.documentElement.lang = currentLocale;
+
+  const skip = app.querySelector<HTMLElement>('.skip-link');
+  if (skip !== null) {
+    skip.textContent = dict.skipToTasks;
+  }
+
+  const sidebar = app.querySelector<HTMLElement>('.sidebar');
+  sidebar?.setAttribute('aria-label', dict.sidebarLabel);
+
+  const listsLabel = app.querySelector<HTMLElement>('#lists-label');
+  if (listsLabel !== null) {
+    listsLabel.textContent = dict.listsHeading;
+  }
+
+  const searchLabel = app.querySelector<HTMLElement>('.search__field .visually-hidden');
+  if (searchLabel !== null) {
+    searchLabel.textContent = dict.searchLabel;
+  }
+  const searchInput = app.querySelector<HTMLInputElement>('.search__input');
+  if (searchInput !== null) {
+    searchInput.placeholder = dict.searchPlaceholder;
+  }
+
+  const langToggle = app.querySelector<HTMLElement>('[data-action="toggle-locale"]');
+  if (langToggle !== null) {
+    langToggle.textContent = dict.toggleLabel;
+    langToggle.setAttribute('aria-label', dict.toggleAria);
+  }
+
+  const composerInput = app.querySelector<HTMLInputElement>('.composer__input');
+  if (composerInput !== null) {
+    composerInput.placeholder = dict.composerPlaceholder;
+    composerInput.setAttribute('aria-label', dict.composerLabel);
+  }
+  const composerLegend = app.querySelector<HTMLElement>('.composer__lists legend');
+  if (composerLegend !== null) {
+    composerLegend.textContent = dict.composerLegend;
+  }
+  const composerHint = app.querySelector<HTMLElement>('.composer__hint');
+  if (composerHint !== null) {
+    const [k1, t1, k2, t2] = dict.composerHint;
+    composerHint.replaceChildren(el('kbd', {}, k1), t1, el('kbd', {}, k2), t2);
+  }
+  const cancelBtn = app.querySelector<HTMLElement>('.composer__actions [type="reset"]');
+  if (cancelBtn !== null) {
+    cancelBtn.textContent = dict.cancel;
+  }
+  const submitBtn = app.querySelector<HTMLElement>('.composer__actions [type="submit"]');
+  if (submitBtn !== null) {
+    submitBtn.textContent = dict.addTask;
+  }
+
+  const todayTitle = app.querySelector<HTMLElement>('#today-title');
+  if (todayTitle !== null) {
+    todayTitle.textContent = dict.todayTitle;
+  }
+  const nextTitle = app.querySelector<HTMLElement>('#next-title');
+  if (nextTitle !== null) {
+    nextTitle.textContent = dict.upNextTitle;
+  }
+  const keysTitle = app.querySelector<HTMLElement>('#keys-title');
+  if (keysTitle !== null) {
+    keysTitle.textContent = dict.shortcutsTitle;
+  }
+  const shortcutsList = app.querySelector<HTMLElement>('.shortcuts');
+  if (shortcutsList !== null) {
+    shortcutsList.replaceChildren(
+      ...dict.shortcuts.map((item) =>
+        el(
+          'li',
+          { className: 'shortcuts__item' },
+          ...item.keys.flatMap((key, index) =>
+            index === 0 ? [el('kbd', {}, key)] : [' ', el('kbd', {}, key)],
+          ),
+          ` ${item.text}`,
+        ),
+      ),
+    );
+  }
+
+  const date = slot(app, 'date');
+  date.setAttribute('datetime', isoDate(today));
+  date.textContent = today.toLocaleDateString(dict.dateLocale, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+  slot(app, 'greeting').textContent = greeting(today.getHours(), currentLocale);
+}
+
 export function mountApp({
   tasks,
   filter,
+  locale = createStore<Locale>(defaultLocale),
   root = document,
   now = () => new Date(),
 }: AppOptions): () => void {
@@ -39,6 +136,7 @@ export function mountApp({
   const slots = {
     navAll: slot(root, 'nav-all'),
     navLists: slot(root, 'nav-lists'),
+    composerLists: slot(root, 'composer-lists'),
     subtitle: slot(root, 'subtitle'),
     filterBar: slot(root, 'filter'),
     listTitle: slot(root, 'list-title'),
@@ -56,34 +154,38 @@ export function mountApp({
   const mobileRing = createRing('small');
   slot(root, 'ring-main').append(mainRing.element);
   slot(root, 'ring-mobile').append(mobileRing.element);
-  renderComposerLists(slot(root, 'composer-lists'));
 
   const today = now();
-  const date = slot(root, 'date');
-  date.setAttribute('datetime', isoDate(today));
-  date.textContent = today.toLocaleDateString('en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
-  slot(root, 'greeting').textContent = greeting(today.getHours());
+  let renderedLocale: Locale | null = null;
 
   const render = (): void => {
     const restoreFocus = captureFocus(app);
+    const currentLocale = locale.get();
+    if (currentLocale !== renderedLocale) {
+      renderedLocale = currentLocale;
+      renderStaticCopy(app, currentLocale, today);
+      renderComposerLists(slots.composerLists, currentLocale);
+    }
+
     const { tasks: all } = tasks.store.get();
     const current = filter.get();
     const summary = summarize(all);
     const visible = filterTasks(all, current);
 
-    renderNav({ all: slots.navAll, lists: slots.navLists }, all, summary, current);
-    slots.subtitle.textContent = subtitle(summary);
-    renderProgress(slots.progress, summary);
-    mainRing.update(summary.percent);
-    mobileRing.update(summary.percent);
-    renderFilterBar(slots.filterBar, statusCounts(all, current.category), current.status);
-    slots.listTitle.textContent = listHeading(current, visible.length);
-    renderTaskBody(slots.listBody, visible, current, all.length, editing.get());
-    renderUpNext(slots.upNext, upNext(all), all.length);
+    renderNav({ all: slots.navAll, lists: slots.navLists }, all, summary, current, currentLocale);
+    slots.subtitle.textContent = subtitle(summary, currentLocale);
+    renderProgress(slots.progress, summary, currentLocale);
+    mainRing.update(summary.percent, currentLocale);
+    mobileRing.update(summary.percent, currentLocale);
+    renderFilterBar(
+      slots.filterBar,
+      statusCounts(all, current.category),
+      current.status,
+      currentLocale,
+    );
+    slots.listTitle.textContent = listHeading(current, visible.length, currentLocale);
+    renderTaskBody(slots.listBody, visible, current, all.length, editing.get(), currentLocale);
+    renderUpNext(slots.upNext, upNext(all), all.length, currentLocale);
     if (search.value !== current.query) {
       search.value = current.query;
     }
@@ -94,12 +196,13 @@ export function mountApp({
     tasks.store.subscribe(render),
     filter.subscribe(render),
     editing.subscribe(render),
+    locale.subscribe(render),
   ];
   render();
 
   const abort = new AbortController();
-  bindInteractions({ app, tasks, filter, editing, signal: abort.signal });
-  const unmountToast = mountToast({ container: slot(root, 'toast'), tasks });
+  bindInteractions({ app, tasks, filter, editing, locale, signal: abort.signal });
+  const unmountToast = mountToast({ container: slot(root, 'toast'), tasks, locale });
 
   return () => {
     abort.abort();

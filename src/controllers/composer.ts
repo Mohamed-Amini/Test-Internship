@@ -1,16 +1,16 @@
 import { isCategory, type Category } from '../domain/category';
-import { maxTitleLength, type Task, type TitleError } from '../domain/task';
+import { maxTitleLength, type Task } from '../domain/task';
+import { messages } from '../i18n/messages';
 import { slot } from '../ui/dom';
 import { closestOf, requireInput, type Context } from './context';
 
-const messages: Readonly<Record<TitleError, string>> = {
-  empty: 'Write a task first',
-  'too-long': `Keep it under ${String(maxTitleLength)} characters`,
-};
-
-export function bindComposer({ app, tasks, filter, signal }: Context): void {
+export function bindComposer({ app, tasks, filter, locale, signal }: Context): void {
   const input = requireInput(app, '.composer__input');
   const errorSlot = slot(app, 'composer-error');
+
+  if (!input.hasAttribute('maxlength')) {
+    input.setAttribute('maxlength', String(maxTitleLength));
+  }
 
   const setError = (message: string): void => {
     errorSlot.textContent = message;
@@ -49,7 +49,7 @@ export function bindComposer({ app, tasks, filter, signal }: Context): void {
   const submit = (): void => {
     const result = tasks.add(input.value, selectedCategory());
     if (!result.ok) {
-      setError(messages[result.error]);
+      setError(messages[locale.get()].composerErrors[result.error]);
       input.focus();
       return;
     }

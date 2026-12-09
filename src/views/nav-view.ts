@@ -1,6 +1,8 @@
-import { categories, categoryLabels, type Category } from '../domain/category';
+import { categories, type Category } from '../domain/category';
 import { countActiveByCategory, type Summary, type TaskFilter } from '../domain/selectors';
 import type { Tasks } from '../domain/tasks';
+import { defaultLocale, type Locale } from '../i18n/locale';
+import { messages } from '../i18n/messages';
 import { categoryIcons } from '../ui/category-icons';
 import { classNames, el, iconNode } from '../ui/dom';
 
@@ -14,9 +16,10 @@ interface NavEntry {
   readonly label: string;
   readonly count: number;
   readonly active: boolean;
+  readonly activeSrSuffix: string;
 }
 
-function navEntry({ list, label, count, active }: NavEntry): HTMLLIElement {
+function navEntry({ list, label, count, active, activeSrSuffix }: NavEntry): HTMLLIElement {
   const marker =
     list === 'all'
       ? iconNode('list-check', 'icon nav__marker')
@@ -29,7 +32,7 @@ function navEntry({ list, label, count, active }: NavEntry): HTMLLIElement {
     'span',
     { className: classNames('nav__count', count === 0 && 'nav__count--zero') },
     String(count),
-    el('span', { className: 'visually-hidden' }, ' active'),
+    el('span', { className: 'visually-hidden' }, activeSrSuffix),
   );
 
   const button = el(
@@ -56,24 +59,28 @@ export function renderNav(
   tasks: Tasks,
   summary: Summary,
   filter: TaskFilter,
+  locale: Locale = defaultLocale,
 ): void {
   const counts = countActiveByCategory(tasks);
+  const dict = messages[locale];
 
   slots.all.replaceChildren(
     navEntry({
       list: 'all',
-      label: 'All tasks',
+      label: dict.allTasks,
       count: summary.active,
       active: filter.category === 'all',
+      activeSrSuffix: dict.activeSrSuffix,
     }),
   );
   slots.lists.replaceChildren(
     ...categories.map((category) =>
       navEntry({
         list: category,
-        label: categoryLabels[category],
+        label: dict.categories[category],
         count: counts[category],
         active: filter.category === category,
+        activeSrSuffix: dict.activeSrSuffix,
       }),
     ),
   );

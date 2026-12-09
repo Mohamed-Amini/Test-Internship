@@ -23,6 +23,10 @@ function finderFor(element: Element): Finder | null {
     return (app) => findByData(app, '[data-status]', 'data-status', status);
   }
 
+  if (element.closest('[data-action="toggle-locale"]') !== null) {
+    return (app) => app.querySelector<HTMLElement>('[data-action="toggle-locale"]');
+  }
+
   return element.closest('[data-action="complete-next"]') === null
     ? null
     : (app) => app.querySelector<HTMLElement>('[data-action="complete-next"]');

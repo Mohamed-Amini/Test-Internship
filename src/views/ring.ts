@@ -1,3 +1,5 @@
+import { defaultLocale, type Locale } from '../i18n/locale';
+import { messages } from '../i18n/messages';
 import { el } from '../ui/dom';
 
 const radius = 27;
@@ -7,7 +9,7 @@ const markup = `<svg class="ring__svg" viewBox="0 0 68 68" aria-hidden="true" fo
 
 export interface Ring {
   readonly element: HTMLElement;
-  update: (percent: number) => void;
+  update: (percent: number, locale?: Locale) => void;
 }
 
 export function createRing(modifier?: 'small'): Ring {
@@ -27,10 +29,10 @@ export function createRing(modifier?: 'small'): Ring {
 
   return {
     element,
-    update(percent) {
+    update(percent, locale = defaultLocale) {
       value.style.strokeDashoffset = (circumference * (1 - percent / 100)).toFixed(2);
       label.textContent = `${String(percent)}%`;
-      element.setAttribute('aria-label', `${String(percent)}% of tasks done`);
+      element.setAttribute('aria-label', messages[locale].ringAria(percent));
     },
   };
 }

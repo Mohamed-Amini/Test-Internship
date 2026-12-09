@@ -1,11 +1,17 @@
 import { isCategory } from '../domain/category';
 import { isStatusFilter } from '../domain/selectors';
+import { toggleLocale } from '../i18n/locale';
 import { closestOf, type Context } from './context';
 
-export function bindFilters({ app, filter, signal }: Context): void {
+export function bindFilters({ app, filter, locale, signal }: Context): void {
   app.addEventListener(
     'click',
     (event) => {
+      if (closestOf(event, '[data-action="toggle-locale"]') !== null) {
+        locale.update(toggleLocale);
+        return;
+      }
+
       const list = closestOf(event, '[data-list]')?.dataset.list;
       if (list === 'all' || isCategory(list)) {
         filter.update((current) =>
