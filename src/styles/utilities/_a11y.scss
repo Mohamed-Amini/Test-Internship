@@ -1,0 +1,5 @@
+@use '../abstracts' as a;
+
+.visually-hidden {
+  @include a.visually-hidden;
+}

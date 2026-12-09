@@ -1,0 +1,23 @@
+@use '../abstracts' as a;
+
+body {
+  @include a.text-style('body');
+
+  color: a.palette('ink');
+  background-color: a.palette('canvas');
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: a.palette('ink');
+  background: a.palette('coral-tint');
+}
+
+kbd {
+  @include a.text-style('caption');
+
+  padding: 1px 7px;
+  border: 1px solid rgb(190 150 125 / 55%);
+  border-radius: 6px;
+  background: rgb(255 248 240 / 88%);
+}

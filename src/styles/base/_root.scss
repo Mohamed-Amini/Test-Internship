@@ -1,0 +1,25 @@
+@use '../abstracts' as a;
+
+:root {
+  color-scheme: light;
+
+  @each $name, $value in a.$colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in a.$categories {
+    --category-#{$name}: #{$value};
+  }
+
+  @each $name, $value in a.$category-icons {
+    --category-#{$name}-icon: #{$value};
+  }
+
+  @each $name, $value in a.$radii {
+    --radius-#{$name}: #{$value};
+  }
+
+  @each $step, $value in a.$space {
+    --space-#{$step}: #{$value};
+  }
+}
