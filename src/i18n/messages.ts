@@ -52,6 +52,7 @@ export interface Messages {
   readonly ringAria: (percent: number) => string;
   readonly toastDeleted: string;
   readonly toastUndo: string;
+  readonly storageError: string;
   readonly toggleLabel: string;
   readonly toggleAria: string;
   readonly greeting: (hour: number) => string;
@@ -125,6 +126,7 @@ export const messages: Readonly<Record<Locale, Messages>> = {
     ringAria: (percent) => `${String(percent)}% выполнено`,
     toastDeleted: 'Задача удалена',
     toastUndo: 'Отменить',
+    storageError: 'Не удалось сохранить задачи в браузере',
     toggleLabel: 'EN',
     toggleAria: 'Switch to English',
     greeting(hour) {
@@ -238,6 +240,7 @@ export const messages: Readonly<Record<Locale, Messages>> = {
     ringAria: (percent) => `${String(percent)}% of tasks done`,
     toastDeleted: 'Task deleted',
     toastUndo: 'Undo',
+    storageError: 'Could not save tasks to browser storage',
     toggleLabel: 'RU',
     toggleAria: 'Переключить на русский',
     greeting(hour) {

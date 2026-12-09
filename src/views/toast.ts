@@ -17,10 +17,11 @@ const fadeOut = 250;
 export function mountToast({ container, tasks, locale, delay = 6000 }: ToastOptions): () => void {
   const abort = new AbortController();
   let shown: RemovedTask | null = null;
+  let shownError = false;
   let dismissTimer: ReturnType<typeof setTimeout> | undefined;
   let clearTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const show = (): void => {
+  const showUndo = (): void => {
     clearTimeout(clearTimer);
     const dict = messages[locale?.get() ?? defaultLocale];
     container.replaceChildren(
@@ -34,6 +35,13 @@ export function mountToast({ container, tasks, locale, delay = 6000 }: ToastOpti
     container.classList.add('toast--visible');
   };
 
+  const showStorageError = (): void => {
+    clearTimeout(clearTimer);
+    const dict = messages[locale?.get() ?? defaultLocale];
+    container.replaceChildren(el('span', { className: 'toast__text' }, dict.storageError));
+    container.classList.add('toast--visible');
+  };
+
   const hide = (): void => {
     container.classList.remove('toast--visible');
     clearTimer = setTimeout(() => {
@@ -41,26 +49,33 @@ export function mountToast({ container, tasks, locale, delay = 6000 }: ToastOpti
     }, fadeOut);
   };
 
-  const unsubscribeTasks = tasks.store.subscribe(({ undo }) => {
-    if (undo === shown) {
+  const unsubscribeTasks = tasks.store.subscribe(({ undo, storageError }) => {
+    if (undo === shown && storageError === shownError) {
       return;
     }
     shown = undo;
+    shownError = storageError;
     clearTimeout(dismissTimer);
 
-    if (undo === null) {
-      hide();
+    if (undo !== null) {
+      showUndo();
+      dismissTimer = setTimeout(() => {
+        tasks.dismissUndo();
+      }, delay);
       return;
     }
-    show();
-    dismissTimer = setTimeout(() => {
-      tasks.dismissUndo();
-    }, delay);
+    if (storageError) {
+      showStorageError();
+      return;
+    }
+    hide();
   });
 
   const unsubscribeLocale = locale?.subscribe(() => {
     if (shown !== null) {
-      show();
+      showUndo();
+    } else if (shownError) {
+      showStorageError();
     }
   });
 

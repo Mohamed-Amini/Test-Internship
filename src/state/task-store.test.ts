@@ -94,7 +94,7 @@ describe('remove and undo', () => {
     expect(tasks.store.get().undo).toBeNull();
   });
 
-  it('can only undo the most recent removal', () => {
+  it('restores multiple removals in reverse order', () => {
     const tasks = setup();
     tasks.add('a', 'work');
     tasks.add('b', 'work');
@@ -102,20 +102,22 @@ describe('remove and undo', () => {
     tasks.remove('id-1');
     tasks.remove('id-2');
     tasks.undoRemove();
-
     expect(titles(tasks.store.get().tasks)).toEqual(['b']);
+
+    tasks.undoRemove();
+    expect(titles(tasks.store.get().tasks)).toEqual(['b', 'a']);
   });
 
-  it('forgets the undo when dismissed', () => {
+  it('hides the toast on dismissUndo while keeping undo history', () => {
     const tasks = setup();
     tasks.add('a', 'work');
     tasks.remove('id-1');
 
     tasks.dismissUndo();
-    tasks.undoRemove();
-
-    expect(tasks.store.get().tasks).toHaveLength(0);
     expect(tasks.store.get().undo).toBeNull();
+
+    tasks.undoRemove();
+    expect(titles(tasks.store.get().tasks)).toEqual(['a']);
   });
 });
 

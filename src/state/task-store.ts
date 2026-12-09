@@ -21,6 +21,8 @@ import { loadTasks, saveTasks, type KeyValueStorage } from '../storage/task-stor
 export interface TaskState {
   readonly tasks: Tasks;
   readonly undo: RemovedTask | null;
+  readonly undoStack: readonly RemovedTask[];
+  readonly storageError: boolean;
 }
 
 export interface TaskStoreOptions {
@@ -49,18 +51,33 @@ function withTasks(state: TaskState, tasks: Tasks): TaskState {
   return tasks === state.tasks ? state : { ...state, tasks };
 }
 
+function defaultNewId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function createTaskStore({
   storage,
   now = Date.now,
-  newId = () => crypto.randomUUID(),
+  newId = defaultNewId,
 }: TaskStoreOptions): TaskStore {
-  const store = createStore<TaskState>({ tasks: loadTasks(storage), undo: null });
+  const store = createStore<TaskState>({
+    tasks: loadTasks(storage),
+    undo: null,
+    undoStack: [],
+    storageError: false,
+  });
 
   let persisted = store.get().tasks;
   store.subscribe(({ tasks }) => {
     if (tasks !== persisted) {
       persisted = tasks;
-      saveTasks(storage, tasks);
+      const saved = saveTasks(storage, tasks);
+      store.update((state) =>
+        state.storageError === !saved ? state : { ...state, storageError: !saved },
+      );
     }
   });
 
@@ -103,14 +120,28 @@ export function createTaskStore({
     remove(id) {
       store.update((state) => {
         const { tasks, removed } = removeTask(state.tasks, id);
-        return removed === null ? state : { tasks, undo: removed };
+        if (removed === null) {
+          return state;
+        }
+        return { ...state, tasks, undo: removed, undoStack: [...state.undoStack, removed] };
       });
     },
 
     undoRemove() {
-      store.update((state) =>
-        state.undo === null ? state : { tasks: restoreTask(state.tasks, state.undo), undo: null },
-      );
+      store.update((state) => {
+        const latest = state.undoStack[state.undoStack.length - 1];
+        if (latest === undefined) {
+          return state;
+        }
+        const undoStack = state.undoStack.slice(0, -1);
+        const nextTop = undoStack[undoStack.length - 1] ?? null;
+        return {
+          ...state,
+          tasks: restoreTask(state.tasks, latest),
+          undo: state.undo === null ? null : nextTop,
+          undoStack,
+        };
+      });
     },
 
     dismissUndo() {
