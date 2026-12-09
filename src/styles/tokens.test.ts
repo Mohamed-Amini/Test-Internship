@@ -49,8 +49,14 @@ describe('compiled styles', () => {
     }
   });
 
-  it('emits the BEM classes of the surface and app blocks', () => {
-    for (const selector of ['.surface', '.surface--summary', '.surface--row', '.app__title']) {
+  it('emits the BEM classes of the surface and logo blocks', () => {
+    for (const selector of [
+      '.surface',
+      '.surface--summary',
+      '.surface--row',
+      '.logo__mark',
+      '.logo__name',
+    ]) {
       expect(css).toContain(selector);
     }
   });
