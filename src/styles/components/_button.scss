@@ -1,0 +1,45 @@
+@use '../abstracts' as a;
+
+.button {
+  @include a.focus-ring;
+
+  display: inline-flex;
+  gap: a.space(2);
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 0;
+  border-radius: a.radius('pill');
+  transition: background a.duration('fast');
+
+  @include a.coarse-pointer {
+    height: a.$tap-target;
+  }
+
+  @include a.respond('phone') {
+    height: a.$tap-target;
+  }
+
+  &--primary {
+    color: a.palette('on-action');
+    background: a.palette('action');
+
+    &:hover {
+      background: a.palette('action-hover');
+    }
+  }
+
+  &--ghost {
+    padding: 0 14px;
+    font-weight: 400;
+    color: a.palette('ink-soft');
+    background: transparent;
+
+    &:hover {
+      background: a.palette-alpha('glass-tint', 0.45);
+    }
+  }
+}

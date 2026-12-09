@@ -1,0 +1,50 @@
+@use '../abstracts' as a;
+
+.search {
+  display: block;
+
+  @include a.respond('phone') {
+    flex: 1 1 100%;
+  }
+
+  &__field {
+    @include a.control(0.4, a.radius('pill'));
+
+    display: flex;
+    gap: a.space(2);
+    align-items: center;
+    width: 230px;
+    height: 40px;
+    padding: 0 14px 0 16px;
+
+    &:focus-within {
+      outline: 2px solid a.palette('coral');
+      outline-offset: 2px;
+    }
+
+    @include a.respond('phone') {
+      width: 100%;
+      height: a.$tap-target;
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    font-size: 14.5px;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    outline: none;
+
+    &::placeholder {
+      color: a.palette('ink-muted');
+      opacity: 1;
+    }
+  }
+
+  &__icon {
+    font-size: 17px;
+    color: a.palette('ink-muted');
+  }
+}

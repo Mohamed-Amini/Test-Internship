@@ -1,0 +1,8 @@
+.dot {
+  display: block;
+  flex: none;
+  width: var(--dot-size, 8px);
+  height: var(--dot-size, 8px);
+  background: var(--category-color, currentcolor);
+  border-radius: 50%;
+}

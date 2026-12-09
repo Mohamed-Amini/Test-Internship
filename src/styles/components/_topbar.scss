@@ -1,0 +1,12 @@
+@use '../abstracts' as a;
+
+.topbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: a.space(5);
+
+  @include a.respond('phone') {
+    display: flex;
+  }
+}

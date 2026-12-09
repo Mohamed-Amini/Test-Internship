@@ -1,0 +1,78 @@
+@use '../abstracts' as a;
+
+.segmented {
+  @include a.control(0.4, a.radius('pill'));
+
+  display: flex;
+  align-items: center;
+  height: 42px;
+  margin: 18px 0 a.space(2);
+  overflow: hidden;
+
+  @include a.respond('phone') {
+    height: 46px;
+  }
+
+  &__option {
+    position: relative;
+    display: flex;
+    flex: 1;
+    gap: 7px;
+    align-items: center;
+    align-self: stretch;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    background: transparent;
+    border: 0;
+    transition: background a.duration('fast');
+
+    &:hover {
+      background: a.palette-alpha('glass-tint', 0.4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid a.palette('coral');
+      outline-offset: -3px;
+    }
+
+    &:not(:first-child)::before {
+      position: absolute;
+      left: 0;
+      width: 1.5px;
+      height: 18px;
+      content: '';
+      background: a.palette-alpha('glass-edge', 0.2);
+      border-radius: 2px;
+    }
+
+    &--active::before,
+    &--active + &::before {
+      visibility: hidden;
+    }
+
+    &--active,
+    &--active:hover {
+      color: a.palette('selected-ink');
+      background: a.palette-alpha('coral', 0.22);
+    }
+  }
+
+  &__count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    background: rgb(200 160 135 / 28%);
+    border-radius: 99px;
+  }
+
+  &__option--active &__count {
+    color: a.palette('on-action');
+    background: a.palette('action');
+  }
+}

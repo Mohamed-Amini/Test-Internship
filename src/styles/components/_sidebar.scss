@@ -1,0 +1,59 @@
+@use 'sass:color';
+@use '../abstracts' as a;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: a.space(1);
+  min-height: 0;
+  padding: 18px 14px;
+  overflow: auto;
+
+  &__brand {
+    padding: 2px a.space(2) a.space(3);
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: a.space(1);
+  }
+
+  &__label {
+    @include a.text-style('label');
+
+    margin: a.space(3) a.space(2) a.space(1);
+    color: a.palette('ink-soft');
+    text-transform: uppercase;
+  }
+
+  @include a.respond('tablet') {
+    overflow: visible;
+  }
+
+  @include a.respond('phone') {
+    position: fixed;
+    right: a.space(3);
+    bottom: a.space(3);
+    left: a.space(3);
+    z-index: a.layer('tab-bar');
+    flex-direction: row;
+    gap: 2px;
+    align-items: stretch;
+    height: 68px;
+    padding: 6px;
+    overflow: visible;
+    background: a.palette-alpha('glass-tint', 0.66);
+    border-radius: 26px;
+    box-shadow: 0 10px 32px rgb(90 50 30 / 28%);
+
+    &__brand,
+    &__label {
+      display: none;
+    }
+
+    &__nav {
+      display: contents;
+    }
+  }
+}

@@ -17,8 +17,20 @@
   backdrop-filter: blur(t.$blur) saturate(180%);
 }
 
+@mixin control($alpha: 0.4, $radius: f.radius('control')) {
+  background: f.palette-alpha('glass-tint', $alpha);
+  border: 1px solid f.palette-alpha('glass-edge', 0.18);
+  border-radius: $radius;
+}
+
 @mixin respond($name) {
   @media (max-width: f.breakpoint($name)) {
+    @content;
+  }
+}
+
+@mixin coarse-pointer {
+  @media (pointer: coarse) {
     @content;
   }
 }

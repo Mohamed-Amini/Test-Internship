@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use 'sass:map';
 @use 'tokens' as t;
 
@@ -11,6 +12,10 @@
 
 @function palette($name) {
   @return token(t.$colors, $name);
+}
+
+@function palette-alpha($name, $alpha) {
+  @return color.change(palette($name), $alpha: $alpha);
 }
 
 @function category($name) {

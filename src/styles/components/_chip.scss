@@ -1,0 +1,50 @@
+@use '../abstracts' as a;
+
+.chip {
+  position: relative;
+  display: inline-flex;
+
+  &__input {
+    @include a.visually-hidden;
+  }
+
+  &__face {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    height: 36px;
+    padding: 0 13px;
+    font-size: 13.5px;
+    cursor: pointer;
+    background: a.palette-alpha('glass-tint', 0.4);
+    border: 1px solid a.palette-alpha('glass-edge', 0.18);
+    border-radius: a.radius('pill');
+    transition:
+      background a.duration('fast'),
+      border-color a.duration('fast');
+
+    @include a.coarse-pointer {
+      height: a.$tap-target;
+    }
+
+    @include a.respond('phone') {
+      height: a.$tap-target;
+    }
+  }
+
+  &:hover &__face {
+    border-color: a.palette('coral');
+  }
+
+  &__input:checked + &__face {
+    font-weight: 500;
+    color: a.palette('selected-ink');
+    background: a.palette-alpha('coral', 0.22);
+    border-color: a.palette('coral');
+  }
+
+  &__input:focus-visible + &__face {
+    outline: 2px solid a.palette('coral');
+    outline-offset: 2px;
+  }
+}

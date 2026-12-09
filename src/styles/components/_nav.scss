@@ -1,0 +1,139 @@
+@use '../abstracts' as a;
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: a.space(1);
+
+  &__entry {
+    display: flex;
+  }
+
+  &__item {
+    @include a.focus-ring;
+
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 15px;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: a.radius('control');
+    transition: background a.duration('fast');
+
+    &:hover {
+      background: a.palette-alpha('glass-tint', 0.45);
+    }
+
+    @include a.coarse-pointer {
+      min-height: a.$tap-target;
+    }
+
+    &--active,
+    &--active:hover {
+      font-weight: 500;
+      color: a.palette('selected-ink');
+      background: a.palette('coral-tint');
+    }
+  }
+
+  &__marker {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+
+    .dot {
+      --dot-size: 9px;
+    }
+  }
+
+  &__tab-icon {
+    display: none;
+  }
+
+  &__count {
+    margin-left: auto;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: a.palette('ink-muted');
+  }
+
+  &__item--active &__count {
+    color: a.palette('selected-ink');
+  }
+
+  @include a.respond('phone') {
+    display: contents;
+
+    &__entry {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    &__item {
+      position: relative;
+      flex-direction: column;
+      gap: 3px;
+      justify-content: center;
+      min-height: 0;
+      padding: 6px 2px;
+      font-size: 11.5px;
+      line-height: 1.1;
+      text-align: center;
+      white-space: nowrap;
+      border-radius: 20px;
+
+      &--active,
+      &--active:hover {
+        background: a.palette-alpha('coral', 0.2);
+      }
+    }
+
+    &__marker {
+      display: none;
+    }
+
+    &__tab-icon {
+      display: block;
+      font-size: 23px;
+      color: var(--category-icon-color, #{a.palette('coral-deep')});
+      transition: transform a.duration('fast');
+    }
+
+    &__item--active &__tab-icon {
+      transform: scale(1.08);
+    }
+
+    &__count {
+      position: absolute;
+      top: 2px;
+      left: calc(50% + 11px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: a.palette('on-action');
+      background: a.palette('action');
+      border-radius: 9px;
+
+      &--zero {
+        display: none;
+      }
+    }
+
+    &__item--active &__count {
+      color: a.palette('on-action');
+    }
+  }
+}

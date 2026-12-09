@@ -38,3 +38,17 @@ export function icon(name: IconName, className = 'icon'): string {
     `<svg class="${className}" aria-hidden="true" focusable="false" `,
   );
 }
+
+function isIconName(value: string | undefined): value is IconName {
+  return value !== undefined && (iconNames as readonly string[]).includes(value);
+}
+
+export function mountIcons(root: ParentNode = document): void {
+  for (const placeholder of root.querySelectorAll<HTMLElement>('[data-icon]')) {
+    const name = placeholder.dataset.icon;
+    if (!isIconName(name)) {
+      throw new Error(`Unknown icon "${String(name)}"`);
+    }
+    placeholder.outerHTML = icon(name, `icon ${placeholder.dataset.iconClass ?? ''}`.trim());
+  }
+}

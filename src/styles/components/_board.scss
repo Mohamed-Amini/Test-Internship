@@ -1,0 +1,85 @@
+@use '../abstracts' as a;
+
+.board {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: a.space(6);
+  overflow: hidden;
+
+  @include a.respond('tablet') {
+    overflow: visible;
+  }
+
+  @include a.respond('phone') {
+    padding: 18px;
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: a.space(5);
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  &__date {
+    margin-bottom: a.space(2);
+    font-size: 13px;
+    letter-spacing: 0.2px;
+    color: a.palette('ink-soft');
+  }
+
+  &__title {
+    @include a.text-style('display');
+
+    @include a.respond('phone') {
+      font-size: 32px;
+    }
+  }
+
+  &__subtitle {
+    margin-top: a.space(2);
+    color: a.palette('ink-soft');
+  }
+
+  &__error {
+    margin: a.space(2) 10px 0;
+    font-size: 13px;
+    color: a.palette('danger');
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  &__list-title {
+    @include a.text-style('label');
+
+    margin: a.space(5) a.space(1) 10px;
+    color: a.palette('ink-soft');
+    text-transform: uppercase;
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 2px 10px a.space(1);
+    margin: 0 -10px;
+    overflow-y: auto;
+    scrollbar-color: rgb(90 50 30 / 35%) transparent;
+    scrollbar-width: thin;
+
+    @include a.respond('tablet') {
+      overflow: visible;
+    }
+  }
+}

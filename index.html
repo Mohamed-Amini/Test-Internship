@@ -9,15 +9,98 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <main class="app">
-      <section class="surface app__card">
-        <h1 class="logo">
+    <div class="app">
+      <aside class="surface sidebar" aria-label="Lists">
+        <p class="logo logo--small sidebar__brand">
           <span data-logo-mark></span>
           <span class="logo__name">Daylist</span>
-        </h1>
-        <p class="app__lead">A calm to-do list.</p>
-      </section>
-    </main>
+        </p>
+        <nav class="sidebar__nav" aria-label="Task lists">
+          <ul class="nav" role="list" data-slot="nav-all"></ul>
+          <p class="sidebar__label" id="lists-label">Lists</p>
+          <ul class="nav" role="list" aria-labelledby="lists-label" data-slot="nav-lists"></ul>
+        </nav>
+      </aside>
+
+      <main class="surface board">
+        <div class="topbar">
+          <p class="logo logo--small">
+            <span data-logo-mark></span>
+            <span class="logo__name">Daylist</span>
+          </p>
+          <div class="topbar__ring" data-slot="ring-mobile"></div>
+        </div>
+
+        <header class="board__header">
+          <div class="board__intro">
+            <p class="board__date"><time data-slot="date"></time></p>
+            <h1 class="board__title" data-slot="greeting"></h1>
+            <p class="board__subtitle" data-slot="subtitle"></p>
+          </div>
+          <search class="search">
+            <label class="search__field">
+              <span class="visually-hidden">Search tasks</span>
+              <input
+                class="search__input"
+                type="search"
+                name="query"
+                placeholder="Search tasks"
+                autocomplete="off"
+                maxlength="120"
+              />
+              <span data-icon="search" data-icon-class="search__icon"></span>
+            </label>
+          </search>
+        </header>
+
+        <form class="composer" autocomplete="off" novalidate>
+          <div class="composer__row">
+            <span data-icon="plus" data-icon-class="composer__icon"></span>
+            <input
+              class="composer__input"
+              type="text"
+              name="title"
+              placeholder="Add a task"
+              aria-label="New task"
+              maxlength="120"
+            />
+          </div>
+          <div class="composer__more">
+            <fieldset class="composer__lists" data-slot="composer-lists">
+              <legend class="visually-hidden">List</legend>
+            </fieldset>
+            <div class="composer__actions">
+              <button class="button button--ghost" type="reset">Cancel</button>
+              <button class="button button--primary" type="submit">Add task</button>
+            </div>
+          </div>
+        </form>
+        <p class="board__error" role="alert" data-slot="composer-error"></p>
+
+        <div class="segmented" role="group" aria-label="Show tasks" data-slot="filter"></div>
+
+        <section class="board__list" aria-labelledby="list-title">
+          <h2 class="board__list-title" id="list-title" data-slot="list-title"></h2>
+          <div class="board__body" data-slot="list-body"></div>
+        </section>
+
+        <noscript><p class="board__error">Daylist needs JavaScript to run.</p></noscript>
+      </main>
+
+      <aside class="insights" aria-label="Overview">
+        <section class="surface surface--summary insight" aria-labelledby="today-title">
+          <h2 class="insight__title" id="today-title">Today</h2>
+          <div class="progress">
+            <div data-slot="ring-main"></div>
+            <p class="progress__text" data-slot="progress"></p>
+          </div>
+        </section>
+        <section class="surface surface--summary insight" aria-labelledby="next-title">
+          <h2 class="insight__title" id="next-title">Up next</h2>
+          <div class="next" data-slot="up-next"></div>
+        </section>
+      </aside>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
