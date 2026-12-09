@@ -46,3 +46,21 @@ export function slot(root: ParentNode, name: string): HTMLElement {
   }
   return node;
 }
+
+export function findByData(
+  root: ParentNode,
+  selector: string,
+  attribute: string,
+  value: string,
+): HTMLElement | null {
+  for (const node of root.querySelectorAll<HTMLElement>(selector)) {
+    if (node.getAttribute(attribute) === value) {
+      return node;
+    }
+  }
+  return null;
+}
+
+export function findTaskRow(root: ParentNode, id: string): HTMLElement | null {
+  return findByData(root, '.task', 'data-id', id);
+}
