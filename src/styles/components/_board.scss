@@ -24,6 +24,16 @@
     margin-bottom: 26px;
   }
 
+  &__tools {
+    display: flex;
+    gap: a.space(2);
+    align-items: center;
+
+    @include a.respond('phone') {
+      flex: 1 1 100%;
+    }
+  }
+
   &__date {
     margin-bottom: a.space(2);
     font-size: 13px;

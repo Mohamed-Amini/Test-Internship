@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,20 +38,30 @@
             <h1 class="board__title" data-slot="greeting"></h1>
             <p class="board__subtitle" data-slot="subtitle"></p>
           </div>
-          <search class="search">
-            <label class="search__field">
-              <span class="visually-hidden">Search tasks</span>
-              <input
-                class="search__input"
-                type="search"
-                name="query"
-                placeholder="Search tasks"
-                autocomplete="off"
-                maxlength="120"
-              />
-              <span data-icon="search" data-icon-class="search__icon"></span>
-            </label>
-          </search>
+          <div class="board__tools">
+            <search class="search">
+              <label class="search__field">
+                <span class="visually-hidden">Поиск задач</span>
+                <input
+                  class="search__input"
+                  type="search"
+                  name="query"
+                  placeholder="Поиск задач"
+                  autocomplete="off"
+                  maxlength="120"
+                />
+                <span data-icon="search" data-icon-class="search__icon"></span>
+              </label>
+            </search>
+            <button
+              class="lang-toggle"
+              type="button"
+              data-action="toggle-locale"
+              aria-label="Switch to English"
+            >
+              EN
+            </button>
+          </div>
         </header>
 
         <form class="composer" autocomplete="off" novalidate>
