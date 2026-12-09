@@ -56,6 +56,10 @@ describe('compiled styles', () => {
       '.surface--row',
       '.logo__mark',
       '.logo__name',
+      '.nav__item',
+      '.task__check',
+      '.composer__more',
+      '.category--work',
     ]) {
       expect(css).toContain(selector);
     }
@@ -81,6 +85,13 @@ describe('compiled styles', () => {
       contrast(color('--color-selected-ink'), color('--color-coral-tint')),
     ).toBeGreaterThanOrEqual(4.5);
     expect(contrast(color('--color-on-toast'), color('--color-toast'))).toBeGreaterThanOrEqual(7);
+  });
+
+  it('keeps the checkbox outline and its tick visible', () => {
+    expect(contrast(color('--color-check-edge'), color('--color-canvas'))).toBeGreaterThanOrEqual(
+      3,
+    );
+    expect(contrast(color('--color-on-coral'), color('--color-coral'))).toBeGreaterThanOrEqual(3);
   });
 
   it('keeps category icons distinguishable on the canvas', () => {

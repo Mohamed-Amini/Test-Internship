@@ -1,0 +1,34 @@
+@use '../abstracts' as a;
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  padding: a.space(10) a.space(5) a.space(5);
+  text-align: center;
+
+  &__badge {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: a.space(2);
+    font-size: 26px;
+    color: a.palette('action');
+    background: a.palette-alpha('glass-tint', 0.5);
+    border: 1px solid a.palette-alpha('glass-edge', 0.12);
+    border-radius: 50%;
+  }
+
+  &__title {
+    @include a.text-style('title');
+  }
+
+  &__text {
+    @include a.text-style('small');
+
+    max-width: 300px;
+    color: a.palette('ink-soft');
+  }
+}

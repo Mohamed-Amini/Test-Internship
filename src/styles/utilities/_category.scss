@@ -1,0 +1,9 @@
+@use 'sass:map';
+@use '../abstracts' as a;
+
+@each $name in map.keys(a.$categories) {
+  .category--#{$name} {
+    --category-color: var(--category-#{$name});
+    --category-icon-color: var(--category-#{$name}-icon);
+  }
+}

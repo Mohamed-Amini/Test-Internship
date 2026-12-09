@@ -1,0 +1,80 @@
+@use '../abstracts' as a;
+
+.composer {
+  @include a.control(0.4, a.radius('row'));
+
+  padding: 0 14px;
+  transition:
+    background a.duration('fast'),
+    border-color a.duration('fast'),
+    box-shadow a.duration('fast');
+
+  &:hover {
+    background: a.palette-alpha('glass-tint', 0.46);
+  }
+
+  &:focus-within {
+    padding-bottom: a.space(3);
+    background: a.palette-alpha('glass-tint', 0.54);
+    border-color: a.palette('coral');
+    box-shadow: a.shadow('raised');
+  }
+
+  &__row {
+    display: flex;
+    gap: a.space(3);
+    align-items: center;
+    height: 54px;
+  }
+
+  &__icon {
+    font-size: 20px;
+    color: a.palette('coral');
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    font-size: 16px;
+    background: transparent;
+    border: 0;
+    outline: none;
+
+    &::placeholder {
+      color: a.palette('ink-soft');
+      opacity: 1;
+    }
+  }
+
+  &__more {
+    display: none;
+  }
+
+  &:focus-within &__more {
+    display: block;
+  }
+
+  &__lists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: a.space(2);
+    margin: 0 0 14px 36px;
+
+    @include a.respond('phone') {
+      margin-left: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: 36px;
+
+    @include a.respond('phone') {
+      margin-left: 0;
+    }
+  }
+}
