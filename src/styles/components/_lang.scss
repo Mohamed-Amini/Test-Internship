@@ -1,0 +1,33 @@
+@use '../abstracts' as a;
+
+.lang-toggle {
+  @include a.control(0.4, a.radius('pill'));
+  @include a.focus-ring;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: a.palette('ink-soft');
+  transition:
+    background a.duration('fast'),
+    border-color a.duration('fast');
+
+  &:hover {
+    background: a.palette-alpha('glass-tint', 0.54);
+    border-color: a.palette('coral');
+  }
+
+  @include a.coarse-pointer {
+    height: a.$tap-target;
+  }
+
+  @include a.respond('phone') {
+    height: a.$tap-target;
+  }
+}

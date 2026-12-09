@@ -1,4 +1,5 @@
 import type { TaskFilter } from '../domain/selectors';
+import type { Locale } from '../i18n/locale';
 import type { Store } from '../lib/store';
 import type { TaskStore } from '../state/task-store';
 
@@ -7,6 +8,7 @@ export interface Context {
   readonly tasks: TaskStore;
   readonly filter: Store<TaskFilter>;
   readonly editing: Store<string | null>;
+  readonly locale: Store<Locale>;
   readonly signal: AbortSignal;
 }
 

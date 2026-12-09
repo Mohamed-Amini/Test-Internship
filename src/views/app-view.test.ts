@@ -222,3 +222,14 @@ describe('untrusted text', () => {
     expect(text('.empty__text')).toContain('<b>bold</b>');
   });
 });
+
+describe('locale', () => {
+  it('renders Russian copy when locale is ru', () => {
+    current = mountPage(new Date(2026, 11, 10, 9, 30), 'ru');
+
+    expect(document.documentElement.lang).toBe('ru');
+    expect(text('.board__title')).toBe('Доброе утро');
+    expect(text('[data-list="all"] .nav__label')).toBe('Все задачи');
+    expect(text('[data-action="toggle-locale"]')).toBe('EN');
+  });
+});

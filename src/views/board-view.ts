@@ -1,21 +1,21 @@
-import { categories, categoryLabels } from '../domain/category';
+import { categories, isCategory } from '../domain/category';
 import type { StatusCounts, StatusFilter, TaskFilter } from '../domain/selectors';
 import { maxTitleLength, type Task } from '../domain/task';
 import type { Tasks } from '../domain/tasks';
+import { defaultLocale, type Locale } from '../i18n/locale';
+import { messages } from '../i18n/messages';
 import { classNames, el, iconNode } from '../ui/dom';
 import { emptyState } from './copy';
 
-const statusOptions: readonly { readonly status: StatusFilter; readonly label: string }[] = [
-  { status: 'all', label: 'All' },
-  { status: 'active', label: 'Active' },
-  { status: 'done', label: 'Done' },
-];
+const statusOptions: readonly StatusFilter[] = ['all', 'active', 'done'];
 
 export function renderFilterBar(
   container: HTMLElement,
   counts: StatusCounts,
   status: StatusFilter,
+  locale: Locale = defaultLocale,
 ): void {
+  const dict = messages[locale];
   container.replaceChildren(
     ...statusOptions.map((option) =>
       el(
@@ -23,24 +23,29 @@ export function renderFilterBar(
         {
           className: classNames(
             'segmented__option',
-            option.status === status && 'segmented__option--active',
+            option === status && 'segmented__option--active',
           ),
           attrs: {
             type: 'button',
-            'aria-pressed': String(option.status === status),
-            'data-status': option.status,
+            'aria-pressed': String(option === status),
+            'data-status': option,
           },
         },
-        el('span', { className: 'segmented__label' }, option.label),
-        el('span', { className: 'segmented__count' }, String(counts[option.status])),
+        el('span', { className: 'segmented__label' }, dict.statusFilters[option]),
+        el('span', { className: 'segmented__count' }, String(counts[option])),
       ),
     ),
   );
 }
 
-export function renderComposerLists(container: HTMLElement): void {
-  container.append(
-    ...categories.map((category, index) =>
+export function renderComposerLists(container: HTMLElement, locale: Locale = defaultLocale): void {
+  const checkedValue = container.querySelector<HTMLInputElement>('.chip__input:checked')?.value;
+  const selected = isCategory(checkedValue) ? checkedValue : categories[0];
+  const dict = messages[locale];
+
+  container.replaceChildren(
+    el('legend', { className: 'visually-hidden' }, dict.composerLegend),
+    ...categories.map((category) =>
       el(
         'label',
         { className: `chip category--${category}` },
@@ -50,21 +55,22 @@ export function renderComposerLists(container: HTMLElement): void {
             type: 'radio',
             name: 'category',
             value: category,
-            ...(index === 0 ? { checked: '' } : {}),
+            ...(category === selected ? { checked: '' } : {}),
           },
         }),
         el(
           'span',
           { className: 'chip__face' },
           el('span', { className: 'dot' }),
-          categoryLabels[category],
+          dict.categories[category],
         ),
       ),
     ),
   );
 }
 
-function taskRow(task: Task, editing: boolean): HTMLLIElement {
+function taskRow(task: Task, editing: boolean, locale: Locale): HTMLLIElement {
+  const dict = messages[locale];
   const checkbox = el('input', {
     className: 'task__check',
     attrs: {
@@ -81,7 +87,7 @@ function taskRow(task: Task, editing: boolean): HTMLLIElement {
           type: 'text',
           value: task.title,
           maxlength: String(maxTitleLength),
-          'aria-label': 'Task name',
+          'aria-label': dict.taskNameLabel,
         },
       })
     : el(
@@ -90,7 +96,7 @@ function taskRow(task: Task, editing: boolean): HTMLLIElement {
           className: 'task__title',
           attrs: {
             type: 'button',
-            'aria-label': `Edit task: ${task.title}`,
+            'aria-label': dict.editTaskAria(task.title),
             'data-action': 'edit',
           },
         },
@@ -117,7 +123,7 @@ function taskRow(task: Task, editing: boolean): HTMLLIElement {
         'p',
         { className: 'task__meta' },
         el('span', { className: 'dot' }),
-        categoryLabels[task.category],
+        dict.categories[task.category],
       ),
     ),
     el(
@@ -126,7 +132,7 @@ function taskRow(task: Task, editing: boolean): HTMLLIElement {
         className: 'task__delete',
         attrs: {
           type: 'button',
-          'aria-label': `Delete task: ${task.title}`,
+          'aria-label': dict.deleteTaskAria(task.title),
           'data-action': 'delete',
         },
       },
@@ -137,8 +143,8 @@ function taskRow(task: Task, editing: boolean): HTMLLIElement {
 
 const signatures = new WeakMap<Element, string>();
 
-function signature(task: Task, editing: boolean): string {
-  return [task.title, task.category, String(task.done), String(editing)].join('\u0000');
+function signature(task: Task, editing: boolean, locale: Locale): string {
+  return [task.title, task.category, String(task.done), String(editing), locale].join('\u0000');
 }
 
 function syncChildren(parent: HTMLElement, wanted: readonly HTMLElement[]): void {
@@ -168,9 +174,10 @@ export function renderTaskBody(
   filter: TaskFilter,
   totalTasks: number,
   editingId: string | null,
+  locale: Locale = defaultLocale,
 ): void {
   if (visible.length === 0) {
-    const empty = emptyState(filter, totalTasks);
+    const empty = emptyState(filter, totalTasks, locale);
     container.replaceChildren(
       el(
         'div',
@@ -194,13 +201,13 @@ export function renderTaskBody(
 
   const rows = visible.map((task) => {
     const editing = task.id === editingId;
-    const wanted = signature(task, editing);
+    const wanted = signature(task, editing, locale);
     const current = existing.get(task.id);
 
     if (current instanceof HTMLElement && signatures.get(current) === wanted) {
       return current;
     }
-    const row = taskRow(task, editing);
+    const row = taskRow(task, editing, locale);
     signatures.set(row, wanted);
     return row;
   });
