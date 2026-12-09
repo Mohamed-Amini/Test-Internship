@@ -22,6 +22,10 @@
       outline-offset: 2px;
     }
 
+    @include a.respond('tablet') {
+      width: 196px;
+    }
+
     @include a.respond('phone') {
       width: 100%;
       height: a.$tap-target;

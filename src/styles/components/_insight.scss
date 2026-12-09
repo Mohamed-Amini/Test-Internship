@@ -8,11 +8,14 @@
   overflow: auto;
 
   @include a.respond('tablet') {
-    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1 / -1;
     overflow: visible;
   }
 
   @include a.respond('phone') {
+    grid-template-columns: minmax(0, 1fr);
     grid-column: 1;
   }
 }

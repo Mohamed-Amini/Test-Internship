@@ -3,3 +3,28 @@
 .visually-hidden {
   @include a.visually-hidden;
 }
+
+.skip-link {
+  @include a.visually-hidden;
+  @include a.focus-ring;
+
+  &:focus-visible {
+    position: fixed;
+    top: a.space(3);
+    left: a.space(3);
+    z-index: a.layer('toast');
+    width: auto;
+    height: auto;
+    padding: 10px a.space(4);
+    margin: 0;
+    overflow: visible;
+    font-size: 14px;
+    font-weight: 500;
+    color: a.palette('on-action');
+    text-decoration: none;
+    background: a.palette('action');
+    border-radius: a.radius('pill');
+    box-shadow: a.shadow('floating');
+    clip-path: none;
+  }
+}

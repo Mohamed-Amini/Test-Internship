@@ -10,6 +10,7 @@
   </head>
   <body>
     <div class="app" data-slot="app">
+      <a class="skip-link" href="#main">Skip to tasks</a>
       <aside class="surface sidebar" aria-label="Lists">
         <p class="logo logo--small sidebar__brand">
           <span data-logo-mark></span>
@@ -22,7 +23,7 @@
         </nav>
       </aside>
 
-      <main class="surface board">
+      <main class="surface board" id="main" tabindex="-1">
         <div class="topbar">
           <p class="logo logo--small">
             <span data-logo-mark></span>
