@@ -1,0 +1,23 @@
+{
+  "name": "daylist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm to-do list with a glass interface.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "sass": "^1.109.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
