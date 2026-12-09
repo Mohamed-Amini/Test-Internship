@@ -28,6 +28,24 @@
     color: a.palette('ink-soft');
     text-transform: uppercase;
   }
+
+  &--shortcuts {
+    @include a.coarse-pointer {
+      display: none;
+    }
+
+    @include a.respond('phone') {
+      display: none;
+    }
+  }
+}
+
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: a.palette('ink-soft');
 }
 
 .progress {

@@ -89,6 +89,21 @@
     border-radius: 6px;
   }
 
+  &__edit {
+    display: block;
+    width: calc(100% + 16px);
+    padding: 1px a.space(2);
+    margin: -2px -8px;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.35;
+    color: a.palette('ink');
+    background: a.palette-alpha('glass-tint', 0.75);
+    border: 1.5px solid a.palette('coral');
+    border-radius: a.space(2);
+    outline: none;
+  }
+
   &__meta {
     --dot-size: 7px;
 

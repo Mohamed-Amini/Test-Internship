@@ -1,6 +1,6 @@
 import { categories, categoryLabels } from '../domain/category';
 import type { StatusCounts, StatusFilter, TaskFilter } from '../domain/selectors';
-import type { Task } from '../domain/task';
+import { maxTitleLength, type Task } from '../domain/task';
 import type { Tasks } from '../domain/tasks';
 import { classNames, el, iconNode } from '../ui/dom';
 import { emptyState } from './copy';
@@ -64,32 +64,27 @@ export function renderComposerLists(container: HTMLElement): void {
   );
 }
 
-function taskRow(task: Task): HTMLLIElement {
+function taskRow(task: Task, editing: boolean): HTMLLIElement {
   const checkbox = el('input', {
     className: 'task__check',
     attrs: {
       type: 'checkbox',
       'aria-label': task.title,
-      'data-id': task.id,
       ...(task.done ? { checked: '' } : {}),
     },
   });
 
-  return el(
-    'li',
-    {
-      className: classNames(
-        'surface surface--row task',
-        `category--${task.category}`,
-        task.done && 'task--done',
-      ),
-      attrs: { 'data-id': task.id },
-    },
-    checkbox,
-    el(
-      'div',
-      { className: 'task__body' },
-      el(
+  const title = editing
+    ? el('input', {
+        className: 'task__edit',
+        attrs: {
+          type: 'text',
+          value: task.title,
+          maxlength: String(maxTitleLength),
+          'aria-label': 'Task name',
+        },
+      })
+    : el(
         'button',
         {
           className: 'task__title',
@@ -100,7 +95,24 @@ function taskRow(task: Task): HTMLLIElement {
           },
         },
         task.title,
+      );
+
+  return el(
+    'li',
+    {
+      className: classNames(
+        'surface surface--row task',
+        `category--${task.category}`,
+        task.done && 'task--done',
+        editing && 'task--editing',
       ),
+      attrs: { 'data-id': task.id },
+    },
+    checkbox,
+    el(
+      'div',
+      { className: 'task__body' },
+      title,
       el(
         'p',
         { className: 'task__meta' },
@@ -123,25 +135,75 @@ function taskRow(task: Task): HTMLLIElement {
   );
 }
 
+const signatures = new WeakMap<Element, string>();
+
+function signature(task: Task, editing: boolean): string {
+  return [task.title, task.category, String(task.done), String(editing)].join('\u0000');
+}
+
+function syncChildren(parent: HTMLElement, wanted: readonly HTMLElement[]): void {
+  wanted.forEach((node, index) => {
+    if (parent.children[index] !== node) {
+      parent.insertBefore(node, parent.children[index] ?? null);
+    }
+  });
+  while (parent.children.length > wanted.length) {
+    parent.lastElementChild?.remove();
+  }
+}
+
+function currentList(container: HTMLElement): HTMLElement {
+  const existing = container.querySelector<HTMLElement>(':scope > .task-list');
+  if (existing !== null) {
+    return existing;
+  }
+  const list = el('ul', { className: 'task-list' });
+  container.replaceChildren(list);
+  return list;
+}
+
 export function renderTaskBody(
   container: HTMLElement,
   visible: Tasks,
   filter: TaskFilter,
   totalTasks: number,
+  editingId: string | null,
 ): void {
-  if (visible.length > 0) {
-    container.replaceChildren(el('ul', { className: 'task-list' }, ...visible.map(taskRow)));
+  if (visible.length === 0) {
+    const empty = emptyState(filter, totalTasks);
+    container.replaceChildren(
+      el(
+        'div',
+        { className: 'empty' },
+        el('div', { className: 'empty__badge' }, iconNode(empty.icon)),
+        el('h3', { className: 'empty__title' }, empty.title),
+        el('p', { className: 'empty__text' }, empty.text),
+      ),
+    );
     return;
   }
 
-  const empty = emptyState(filter, totalTasks);
-  container.replaceChildren(
-    el(
-      'div',
-      { className: 'empty' },
-      el('div', { className: 'empty__badge' }, iconNode(empty.icon)),
-      el('h3', { className: 'empty__title' }, empty.title),
-      el('p', { className: 'empty__text' }, empty.text),
-    ),
-  );
+  const list = currentList(container);
+  const existing = new Map<string, Element>();
+  for (const row of list.children) {
+    const id = row instanceof HTMLElement ? row.dataset.id : undefined;
+    if (id !== undefined) {
+      existing.set(id, row);
+    }
+  }
+
+  const rows = visible.map((task) => {
+    const editing = task.id === editingId;
+    const wanted = signature(task, editing);
+    const current = existing.get(task.id);
+
+    if (current instanceof HTMLElement && signatures.get(current) === wanted) {
+      return current;
+    }
+    const row = taskRow(task, editing);
+    signatures.set(row, wanted);
+    return row;
+  });
+
+  syncChildren(list, rows);
 }

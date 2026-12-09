@@ -9,7 +9,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <div class="app">
+    <div class="app" data-slot="app">
       <aside class="surface sidebar" aria-label="Lists">
         <p class="logo logo--small sidebar__brand">
           <span data-logo-mark></span>
@@ -70,6 +70,7 @@
               <legend class="visually-hidden">List</legend>
             </fieldset>
             <div class="composer__actions">
+              <p class="composer__hint"><kbd>Enter</kbd> to add <kbd>Esc</kbd> to cancel</p>
               <button class="button button--ghost" type="reset">Cancel</button>
               <button class="button button--primary" type="submit">Add task</button>
             </div>
@@ -99,7 +100,21 @@
           <h2 class="insight__title" id="next-title">Up next</h2>
           <div class="next" data-slot="up-next"></div>
         </section>
+        <section
+          class="surface surface--summary insight insight--shortcuts"
+          aria-labelledby="keys-title"
+        >
+          <h2 class="insight__title" id="keys-title">Shortcuts</h2>
+          <ul class="shortcuts">
+            <li class="shortcuts__item"><kbd>/</kbd> add a task</li>
+            <li class="shortcuts__item"><kbd>Enter</kbd> save it</li>
+            <li class="shortcuts__item"><kbd>Esc</kbd> close the form</li>
+            <li class="shortcuts__item"><kbd>Ctrl</kbd> <kbd>Z</kbd> undo a delete</li>
+            <li class="shortcuts__item"><kbd>Click</kbd> a task to rename</li>
+          </ul>
+        </section>
       </aside>
+      <div class="toast" role="status" aria-live="polite" data-slot="toast"></div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
