@@ -19,14 +19,21 @@ export interface TaskFilter {
 
 export const defaultFilter: TaskFilter = { status: 'all', category: 'all', query: '' };
 
-export function filterTasks(tasks: Tasks, filter: TaskFilter): Tasks {
-  const query = filter.query.trim().toLowerCase();
+export function normalizeText(value: string): string {
+  return value.toLocaleLowerCase().replace(/ё/g, 'е');
+}
 
+export function matchesQuery(title: string, rawQuery: string): boolean {
+  const query = normalizeText(rawQuery.trim());
+  return query === '' || normalizeText(title).includes(query);
+}
+
+export function filterTasks(tasks: Tasks, filter: TaskFilter): Tasks {
   return tasks.filter(
     (task) =>
       (filter.status === 'all' || (filter.status === 'done') === task.done) &&
       (filter.category === 'all' || task.category === filter.category) &&
-      (query === '' || task.title.toLowerCase().includes(query)),
+      matchesQuery(task.title, filter.query),
   );
 }
 

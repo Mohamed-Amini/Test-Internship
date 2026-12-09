@@ -1,4 +1,5 @@
 import { isCategory, type Category } from '../domain/category';
+import { matchesQuery } from '../domain/selectors';
 import { maxTitleLength, type Task } from '../domain/task';
 import { messages } from '../i18n/messages';
 import { slot } from '../ui/dom';
@@ -23,8 +24,7 @@ export function bindComposer({ app, tasks, filter, locale, signal }: Context): v
 
   const reveal = (task: Task): void => {
     filter.update((current) => {
-      const query = current.query.trim().toLowerCase();
-      const hiddenByQuery = query !== '' && !task.title.toLowerCase().includes(query);
+      const hiddenByQuery = !matchesQuery(task.title, current.query);
       const hiddenByList = current.category !== 'all' && current.category !== task.category;
 
       if (current.status !== 'done' && !hiddenByQuery && !hiddenByList) {
@@ -41,7 +41,10 @@ export function bindComposer({ app, tasks, filter, locale, signal }: Context): v
   const close = (): void => {
     input.value = '';
     setError('');
-    if (app.ownerDocument.activeElement instanceof HTMLElement) {
+    const fallback = app.querySelector<HTMLElement>('.segmented__button[aria-pressed="true"]');
+    if (fallback !== null) {
+      fallback.focus();
+    } else if (app.ownerDocument.activeElement instanceof HTMLElement) {
       app.ownerDocument.activeElement.blur();
     }
   };
