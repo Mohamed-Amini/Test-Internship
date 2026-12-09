@@ -4,10 +4,17 @@
 @use 'tokens' as t;
 
 @mixin glass($alpha: 0.4, $radius: f.radius('card')) {
-  background: color.change(f.palette('glass-tint'), $alpha: $alpha);
+  $tint: f.palette('glass-tint');
+
+  background: linear-gradient(
+    135deg,
+    color.change($tint, $alpha: $alpha + (1 - $alpha) * 0.3) 0%,
+    color.change($tint, $alpha: $alpha * 0.85) 55%,
+    color.change($tint, $alpha: $alpha) 100%
+  );
   border: 1px solid color.change(f.palette('glass-edge'), $alpha: 0.16);
   border-radius: $radius;
-  backdrop-filter: blur(t.$blur) saturate(160%);
+  backdrop-filter: blur(t.$blur) saturate(180%);
 }
 
 @mixin respond($name) {
