@@ -1,0 +1,50 @@
+@use 'sass:map';
+@use 'tokens' as t;
+
+@function token($map, $key) {
+  @if not map.has-key($map, $key) {
+    @error 'Unknown token "#{$key}". Available: #{map.keys($map)}';
+  }
+
+  @return map.get($map, $key);
+}
+
+@function palette($name) {
+  @return token(t.$colors, $name);
+}
+
+@function category($name) {
+  @return token(t.$categories, $name);
+}
+
+@function category-icon($name) {
+  @return token(t.$category-icons, $name);
+}
+
+@function font($name) {
+  @return token(t.$fonts, $name);
+}
+
+@function space($step) {
+  @return token(t.$space, $step);
+}
+
+@function radius($name) {
+  @return token(t.$radii, $name);
+}
+
+@function shadow($name) {
+  @return token(t.$shadows, $name);
+}
+
+@function duration($name) {
+  @return token(t.$durations, $name);
+}
+
+@function layer($name) {
+  @return token(t.$layers, $name);
+}
+
+@function breakpoint($name) {
+  @return token(t.$breakpoints, $name);
+}

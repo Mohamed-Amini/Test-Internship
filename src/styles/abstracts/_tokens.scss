@@ -1,0 +1,141 @@
+$colors: (
+  'ink': #2e1e17,
+  'ink-soft': #3f2b22,
+  'ink-muted': #5a4234,
+  'coral': #e0654b,
+  'coral-deep': #c9533a,
+  'coral-tint': #f8d5c9,
+  'action': #bc4a33,
+  'action-hover': #a33f2a,
+  'on-action': #fff,
+  'selected-ink': #7a2814,
+  'danger': #a8341f,
+  'canvas': #efe2d3,
+  'overlay': #fff4e8,
+  'glass-tint': #fffaf4,
+  'glass-edge': #fff,
+  'toast': #2e1e17,
+  'on-toast': #fff6ee,
+);
+
+$categories: (
+  'personal': #4a93ad,
+  'work': #a67bc8,
+  'study': #6fa86e,
+  'health': #e8a93a,
+);
+
+$category-icons: (
+  'personal': #2f7a95,
+  'work': #8a5ab3,
+  'study': #41823f,
+  'health': #b26c06,
+);
+
+$fonts: (
+  'sans': (
+    'Figtree Variable',
+    system-ui,
+    sans-serif,
+  ),
+  'serif': (
+    'Fraunces Variable',
+    'Georgia',
+    serif,
+  ),
+);
+
+$type: (
+  'display': (
+    'family': 'serif',
+    'size': 38px,
+    'weight': 400,
+    'line': 1.05,
+    'tracking': -0.8px,
+  ),
+  'title': (
+    'family': 'serif',
+    'size': 22px,
+    'weight': 400,
+    'line': 1.25,
+    'tracking': -0.2px,
+  ),
+  'body': (
+    'family': 'sans',
+    'size': 16px,
+    'weight': 400,
+    'line': 1.35,
+    'tracking': 0,
+  ),
+  'small': (
+    'family': 'sans',
+    'size': 14.5px,
+    'weight': 400,
+    'line': 1.4,
+    'tracking': 0,
+  ),
+  'caption': (
+    'family': 'sans',
+    'size': 12.5px,
+    'weight': 400,
+    'line': 1.3,
+    'tracking': 0,
+  ),
+  'label': (
+    'family': 'sans',
+    'size': 12px,
+    'weight': 500,
+    'line': 1.2,
+    'tracking': 0.6px,
+  ),
+);
+
+$space: (
+  1: 4px,
+  2: 8px,
+  3: 12px,
+  4: 16px,
+  5: 20px,
+  6: 24px,
+  8: 32px,
+  10: 40px,
+);
+
+$radii: (
+  'card': 22px,
+  'row': 14px,
+  'control': 12px,
+  'pill': 999px,
+);
+
+$shadows: (
+  'panel': (
+    0 12px 36px rgb(90 50 30 / 15%),
+    inset 0 1px 0 rgb(255 255 255 / 85%),
+  ),
+  'raised': (
+    0 6px 20px rgb(90 50 30 / 12%),
+  ),
+  'floating': (
+    0 10px 30px rgb(30 15 8 / 30%),
+  ),
+);
+
+$durations: (
+  'fast': 0.15s,
+  'base': 0.2s,
+  'slow': 0.4s,
+);
+
+$layers: (
+  'tab-bar': 15,
+  'toast': 20,
+);
+
+$breakpoints: (
+  'tablet': 1100px,
+  'phone': 760px,
+);
+
+$tap-target: 44px;
+$blur: 22px;
