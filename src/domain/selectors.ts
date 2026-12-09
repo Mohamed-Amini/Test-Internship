@@ -1,0 +1,55 @@
+import { categories, type Category } from './category';
+import type { Tasks } from './tasks';
+
+export type StatusFilter = 'all' | 'active' | 'done';
+export type CategoryFilter = Category | 'all';
+
+export interface TaskFilter {
+  readonly status: StatusFilter;
+  readonly category: CategoryFilter;
+  readonly query: string;
+}
+
+export const defaultFilter: TaskFilter = { status: 'all', category: 'all', query: '' };
+
+export function filterTasks(tasks: Tasks, filter: TaskFilter): Tasks {
+  const query = filter.query.trim().toLowerCase();
+
+  return tasks.filter(
+    (task) =>
+      (filter.status === 'all' || (filter.status === 'done') === task.done) &&
+      (filter.category === 'all' || task.category === filter.category) &&
+      (query === '' || task.title.toLowerCase().includes(query)),
+  );
+}
+
+export interface Summary {
+  readonly total: number;
+  readonly done: number;
+  readonly active: number;
+  readonly percent: number;
+}
+
+export function summarize(tasks: Tasks): Summary {
+  const total = tasks.length;
+  const done = tasks.filter((task) => task.done).length;
+
+  return {
+    total,
+    done,
+    active: total - done,
+    percent: total === 0 ? 0 : Math.round((done / total) * 100),
+  };
+}
+
+export function countByCategory(tasks: Tasks): Readonly<Record<Category, number>> {
+  const counts = Object.fromEntries(categories.map((category) => [category, 0])) as Record<
+    Category,
+    number
+  >;
+
+  for (const task of tasks) {
+    counts[task.category] += 1;
+  }
+  return counts;
+}
