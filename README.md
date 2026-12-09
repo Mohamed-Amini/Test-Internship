@@ -25,6 +25,12 @@ Work in progress. The interface and features land in small pull requests.
 
 Node 22 or newer is required (see `.nvmrc`).
 
+## Styles
+
+SCSS is split into `abstracts` (tokens, token functions, mixins), `base`, `utilities`, `layout` and
+`components`. Every colour, size and radius comes from `abstracts/_tokens.scss`, and an unknown
+token name fails the build. Class names follow BEM and Stylelint rejects anything else.
+
 ## Run in a container
 
 ```sh
@@ -33,6 +39,12 @@ docker compose up --build
 
 Open http://127.0.0.1:8080. The container runs as a non-root user with a read-only filesystem,
 all capabilities dropped, a health check and strict security headers.
+
+## Credits
+
+- Figtree and Fraunces fonts, self-hosted through Fontsource, SIL Open Font License 1.1
+- Icons from [Tabler Icons](https://tabler.io/icons), MIT (see `src/assets/icons/LICENSE.txt`)
+- Background photo from Unsplash, used under the [Unsplash License](https://unsplash.com/license)
 
 ## License
 
