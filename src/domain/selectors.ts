@@ -2,7 +2,13 @@ import { categories, type Category } from './category';
 import type { Task } from './task';
 import type { Tasks } from './tasks';
 
-export type StatusFilter = 'all' | 'active' | 'done';
+export const statusFilters = ['all', 'active', 'done'] as const;
+
+export type StatusFilter = (typeof statusFilters)[number];
+
+export function isStatusFilter(value: unknown): value is StatusFilter {
+  return typeof value === 'string' && (statusFilters as readonly string[]).includes(value);
+}
 export type CategoryFilter = Category | 'all';
 
 export interface TaskFilter {

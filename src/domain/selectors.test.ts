@@ -4,6 +4,7 @@ import {
   countActiveByCategory,
   defaultFilter,
   filterTasks,
+  isStatusFilter,
   statusCounts,
   summarize,
   upNext,
@@ -98,5 +99,13 @@ describe('upNext', () => {
   it('returns null when nothing is left', () => {
     expect(upNext([])).toBeNull();
     expect(upNext(tasks.filter((task) => task.done))).toBeNull();
+  });
+});
+
+describe('isStatusFilter', () => {
+  it('accepts the three statuses only', () => {
+    expect(['all', 'active', 'done'].every(isStatusFilter)).toBe(true);
+    expect(isStatusFilter('Done')).toBe(false);
+    expect(isStatusFilter(undefined)).toBe(false);
   });
 });
