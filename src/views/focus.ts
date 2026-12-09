@@ -37,6 +37,9 @@ export function captureFocus(app: HTMLElement): () => void {
   const find = active !== null && app.contains(active) ? finderFor(active) : null;
 
   return () => {
-    find?.(app)?.focus();
+    const target = find?.(app);
+    if (target !== undefined && target !== null && target !== app.ownerDocument.activeElement) {
+      target.focus();
+    }
   };
 }
