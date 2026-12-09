@@ -1,0 +1,17 @@
+@use '../abstracts' as a;
+
+.surface {
+  @include a.glass(0.4);
+
+  box-shadow: a.shadow('panel');
+
+  &--summary {
+    @include a.glass(0.46);
+  }
+
+  &--row {
+    @include a.glass(0.76, a.radius('row'));
+
+    box-shadow: none;
+  }
+}
