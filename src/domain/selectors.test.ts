@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { Category } from './category';
-import { countByCategory, defaultFilter, filterTasks, summarize } from './selectors';
+import {
+  countActiveByCategory,
+  defaultFilter,
+  filterTasks,
+  statusCounts,
+  summarize,
+  upNext,
+} from './selectors';
 import { createTask, toggleTask, type Task } from './task';
 
 const make = (id: string, title: string, category: Category, done = false): Task => {
@@ -64,9 +71,32 @@ describe('summarize', () => {
   });
 });
 
-describe('countByCategory', () => {
-  it('counts every category including empty ones', () => {
-    expect(countByCategory(tasks)).toEqual({ personal: 1, work: 2, study: 1, health: 1 });
-    expect(countByCategory([])).toEqual({ personal: 0, work: 0, study: 0, health: 0 });
+describe('countActiveByCategory', () => {
+  it('counts only unfinished tasks and includes empty categories', () => {
+    expect(countActiveByCategory(tasks)).toEqual({ personal: 1, work: 1, study: 1, health: 0 });
+    expect(countActiveByCategory([])).toEqual({ personal: 0, work: 0, study: 0, health: 0 });
+  });
+});
+
+describe('statusCounts', () => {
+  it('counts every status across all categories', () => {
+    expect(statusCounts(tasks, 'all')).toEqual({ all: 5, active: 3, done: 2 });
+  });
+
+  it('scopes the counts to one category', () => {
+    expect(statusCounts(tasks, 'work')).toEqual({ all: 2, active: 1, done: 1 });
+    expect(statusCounts(tasks, 'health')).toEqual({ all: 1, active: 0, done: 1 });
+  });
+});
+
+describe('upNext', () => {
+  it('returns the first unfinished task', () => {
+    expect(upNext(tasks)?.id).toBe('1');
+    expect(upNext(tasks.slice(1))?.id).toBe('3');
+  });
+
+  it('returns null when nothing is left', () => {
+    expect(upNext([])).toBeNull();
+    expect(upNext(tasks.filter((task) => task.done))).toBeNull();
   });
 });

@@ -1,4 +1,5 @@
 import { categories, type Category } from './category';
+import type { Task } from './task';
 import type { Tasks } from './tasks';
 
 export type StatusFilter = 'all' | 'active' | 'done';
@@ -42,14 +43,33 @@ export function summarize(tasks: Tasks): Summary {
   };
 }
 
-export function countByCategory(tasks: Tasks): Readonly<Record<Category, number>> {
+export interface StatusCounts {
+  readonly all: number;
+  readonly active: number;
+  readonly done: number;
+}
+
+export function statusCounts(tasks: Tasks, category: CategoryFilter): StatusCounts {
+  const scoped = category === 'all' ? tasks : tasks.filter((task) => task.category === category);
+  const done = scoped.filter((task) => task.done).length;
+
+  return { all: scoped.length, active: scoped.length - done, done };
+}
+
+export function upNext(tasks: Tasks): Task | null {
+  return tasks.find((task) => !task.done) ?? null;
+}
+
+export function countActiveByCategory(tasks: Tasks): Readonly<Record<Category, number>> {
   const counts = Object.fromEntries(categories.map((category) => [category, 0])) as Record<
     Category,
     number
   >;
 
   for (const task of tasks) {
-    counts[task.category] += 1;
+    if (!task.done) {
+      counts[task.category] += 1;
+    }
   }
   return counts;
 }
