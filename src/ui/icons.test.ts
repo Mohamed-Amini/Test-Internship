@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { icon, iconNames } from './icons';
+import { icon, iconNames, mountIcons } from './icons';
 
 describe('icon', () => {
   it('registers every icon', () => {
@@ -17,5 +17,24 @@ describe('icon', () => {
 
   it('applies a custom class name', () => {
     expect(icon('check', 'tab-bar__icon')).toContain('class="tab-bar__icon"');
+  });
+});
+
+describe('mountIcons', () => {
+  it('replaces placeholders with icons carrying their classes', () => {
+    document.body.innerHTML = '<span data-icon="search" data-icon-class="search__icon"></span>';
+
+    mountIcons();
+
+    expect(document.querySelector('[data-icon]')).toBeNull();
+    expect(document.querySelector('svg')?.getAttribute('class')).toBe('icon search__icon');
+  });
+
+  it('fails loudly on an unknown icon name', () => {
+    document.body.innerHTML = '<span data-icon="nope"></span>';
+
+    expect(() => {
+      mountIcons();
+    }).toThrow(/Unknown icon "nope"/);
   });
 });
