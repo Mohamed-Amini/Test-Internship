@@ -13,7 +13,7 @@ $colors: (
   'canvas': #efe2d3,
   'overlay': #fff4e8,
   'glass-tint': #fffaf4,
-  'glass-edge': #fff,
+  'glass-edge': #5a3220,
   'toast': #2e1e17,
   'on-toast': #fff6ee,
 );
@@ -111,7 +111,6 @@ $radii: (
 $shadows: (
   'panel': (
     0 12px 36px rgb(90 50 30 / 15%),
-    inset 0 1px 0 rgb(255 255 255 / 85%),
   ),
   'raised': (
     0 6px 20px rgb(90 50 30 / 12%),
@@ -138,4 +137,4 @@ $breakpoints: (
 );
 
 $tap-target: 44px;
-$blur: 22px;
+$blur: 14px;

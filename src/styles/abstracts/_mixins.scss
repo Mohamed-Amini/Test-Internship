@@ -5,7 +5,7 @@
 
 @mixin glass($alpha: 0.4, $radius: f.radius('card')) {
   background: color.change(f.palette('glass-tint'), $alpha: $alpha);
-  border: 1px solid color.change(f.palette('glass-edge'), $alpha: 0.7);
+  border: 1px solid color.change(f.palette('glass-edge'), $alpha: 0.16);
   border-radius: $radius;
   backdrop-filter: blur(t.$blur) saturate(160%);
 }
