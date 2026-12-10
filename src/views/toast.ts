@@ -3,7 +3,7 @@ import { defaultLocale, type Locale } from '../i18n/locale';
 import { messages } from '../i18n/messages';
 import type { Store } from '../lib/store';
 import type { TaskStore } from '../state/task-store';
-import { el } from '../ui/dom';
+import { el, findTaskRow } from '../ui/dom';
 
 export interface ToastOptions {
   readonly container: HTMLElement;
@@ -43,6 +43,12 @@ export function mountToast({ container, tasks, locale, delay = 6000 }: ToastOpti
   };
 
   const hide = (): void => {
+    const active = container.ownerDocument.activeElement;
+    if (active !== null && container.contains(active)) {
+      container.parentElement
+        ?.querySelector<HTMLElement>('.segmented__option[aria-pressed="true"]')
+        ?.focus();
+    }
     container.classList.remove('toast--visible');
     clearTimer = setTimeout(() => {
       container.replaceChildren();
@@ -86,7 +92,13 @@ export function mountToast({ container, tasks, locale, delay = 6000 }: ToastOpti
         event.target instanceof Element &&
         event.target.closest('[data-action="undo"]') !== null
       ) {
+        const restoredId = shown?.task.id;
         tasks.undoRemove();
+        if (restoredId !== undefined && container.parentElement !== null) {
+          findTaskRow(container.parentElement, restoredId)
+            ?.querySelector<HTMLElement>('.task__check')
+            ?.focus();
+        }
       }
     },
     { signal: abort.signal },
