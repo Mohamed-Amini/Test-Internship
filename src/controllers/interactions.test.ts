@@ -520,4 +520,17 @@ describe('language switch', () => {
     expect(text('.board__title')).toBe('Good morning');
     expect(part(rowOf('Reply to the recruiter'), '.task__meta').textContent).toContain('Work');
   });
+
+  it('moves focus to the active filter on Esc and restores focus on Undo', () => {
+    seeded();
+
+    const composerInput = input('.composer__input');
+    composerInput.focus();
+    press(composerInput, 'Escape');
+    expect(document.activeElement).toBe(status('all'));
+
+    click(part(rowOf('Call grandma'), '.task__delete'));
+    click(node('[data-action="undo"]'));
+    expect(document.activeElement).toBe(part(rowOf('Call grandma'), '.task__check'));
+  });
 });

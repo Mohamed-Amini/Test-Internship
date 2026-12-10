@@ -70,7 +70,7 @@ export function renderNav(
       label: dict.allTasks,
       count: summary.active,
       active: filter.category === 'all',
-      activeSrSuffix: dict.activeSrSuffix,
+      activeSrSuffix: dict.activeSrSuffix(summary.active),
     }),
   );
   slots.lists.replaceChildren(
@@ -80,7 +80,7 @@ export function renderNav(
         label: dict.categories[category],
         count: counts[category],
         active: filter.category === category,
-        activeSrSuffix: dict.activeSrSuffix,
+        activeSrSuffix: dict.activeSrSuffix(counts[category]),
       }),
     ),
   );

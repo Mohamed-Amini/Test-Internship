@@ -41,7 +41,7 @@ export function bindComposer({ app, tasks, filter, locale, signal }: Context): v
   const close = (): void => {
     input.value = '';
     setError('');
-    const fallback = app.querySelector<HTMLElement>('.segmented__button[aria-pressed="true"]');
+    const fallback = app.querySelector<HTMLElement>('.segmented__option[aria-pressed="true"]');
     if (fallback !== null) {
       fallback.focus();
     } else if (app.ownerDocument.activeElement instanceof HTMLElement) {

@@ -42,6 +42,10 @@
     border: 0;
     outline: none;
 
+    @include a.respond('phone') {
+      font-size: 16px;
+    }
+
     &::placeholder {
       color: a.palette('ink-muted');
       opacity: 1;

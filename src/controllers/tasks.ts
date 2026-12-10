@@ -1,8 +1,10 @@
 import { parseTitle } from '../domain/task';
-import { findTaskRow } from '../ui/dom';
+import { messages } from '../i18n/messages';
+import { findTaskRow, slot } from '../ui/dom';
 import { closestOf, type Context } from './context';
 
-export function bindTasks({ app, tasks, editing, signal }: Context): void {
+export function bindTasks({ app, tasks, editing, locale, signal }: Context): void {
+  const errorSlot = slot(app, 'composer-error');
   const focusTitle = (id: string): void => {
     findTaskRow(app, id)?.querySelector<HTMLElement>('.task__title')?.focus();
   };
@@ -17,8 +19,13 @@ export function bindTasks({ app, tasks, editing, signal }: Context): void {
 
     const current = tasks.store.get().tasks.find((task) => task.id === id);
     const parsed = parseTitle(input.value);
-    if (save && current !== undefined && parsed.ok && parsed.title !== current.title) {
+    if (save && !parsed.ok) {
+      errorSlot.textContent = messages[locale.get()].composerErrors[parsed.error];
+    } else if (save && current !== undefined && parsed.ok && parsed.title !== current.title) {
+      errorSlot.textContent = '';
       tasks.rename(id, parsed.title);
+    } else {
+      errorSlot.textContent = '';
     }
     if (refocus) {
       focusTitle(id);
