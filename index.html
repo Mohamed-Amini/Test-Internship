@@ -71,19 +71,19 @@
               class="composer__input"
               type="text"
               name="title"
-              placeholder="Add a task"
-              aria-label="New task"
+              placeholder="Добавить задачу"
+              aria-label="Новая задача"
               maxlength="120"
             />
           </div>
           <div class="composer__more">
             <fieldset class="composer__lists" data-slot="composer-lists">
-              <legend class="visually-hidden">List</legend>
+              <legend class="visually-hidden">Список</legend>
             </fieldset>
             <div class="composer__actions">
-              <p class="composer__hint"><kbd>Enter</kbd> to add <kbd>Esc</kbd> to cancel</p>
-              <button class="button button--ghost" type="reset">Cancel</button>
-              <button class="button button--primary" type="submit">Add task</button>
+              <p class="composer__hint"><kbd>Enter</kbd> добавить <kbd>Esc</kbd> отмена</p>
+              <button class="button button--ghost" type="reset">Отмена</button>
+              <button class="button button--primary" type="submit">Добавить</button>
             </div>
           </div>
         </form>
@@ -96,32 +96,32 @@
           <div class="board__body" data-slot="list-body"></div>
         </section>
 
-        <noscript><p class="board__error">Daylist needs JavaScript to run.</p></noscript>
+        <noscript><p class="board__error">Для работы Daylist нужен JavaScript.</p></noscript>
       </main>
 
       <aside class="insights" aria-label="Обзор">
         <section class="surface surface--summary insight" aria-labelledby="today-title">
-          <h2 class="insight__title" id="today-title">Today</h2>
+          <h2 class="insight__title" id="today-title">Сегодня</h2>
           <div class="progress">
             <div data-slot="ring-main"></div>
             <p class="progress__text" data-slot="progress"></p>
           </div>
         </section>
         <section class="surface surface--summary insight" aria-labelledby="next-title">
-          <h2 class="insight__title" id="next-title">Up next</h2>
+          <h2 class="insight__title" id="next-title">Далее</h2>
           <div class="next" data-slot="up-next"></div>
         </section>
         <section
           class="surface surface--summary insight insight--shortcuts"
           aria-labelledby="keys-title"
         >
-          <h2 class="insight__title" id="keys-title">Shortcuts</h2>
+          <h2 class="insight__title" id="keys-title">Клавиши</h2>
           <ul class="shortcuts">
-            <li class="shortcuts__item"><kbd>/</kbd> add a task</li>
-            <li class="shortcuts__item"><kbd>Enter</kbd> save it</li>
-            <li class="shortcuts__item"><kbd>Esc</kbd> close the form</li>
-            <li class="shortcuts__item"><kbd>Ctrl</kbd> <kbd>Z</kbd> undo a delete</li>
-            <li class="shortcuts__item"><kbd>Click</kbd> a task to rename</li>
+            <li class="shortcuts__item"><kbd>/</kbd> добавить задачу</li>
+            <li class="shortcuts__item"><kbd>Enter</kbd> сохранить</li>
+            <li class="shortcuts__item"><kbd>Esc</kbd> закрыть форму</li>
+            <li class="shortcuts__item"><kbd>Ctrl</kbd> <kbd>Z</kbd> отменить удаление</li>
+            <li class="shortcuts__item"><kbd>Клик</kbd> переименовать задачу</li>
           </ul>
         </section>
       </aside>

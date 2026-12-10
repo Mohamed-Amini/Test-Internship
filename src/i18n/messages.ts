@@ -27,7 +27,7 @@ export interface Messages {
   readonly overviewLabel: string;
   readonly listsHeading: string;
   readonly allTasks: string;
-  readonly activeSrSuffix: string;
+  readonly activeSrSuffix: (count: number) => string;
   readonly categories: Readonly<Record<Category, string>>;
   readonly statusFilters: Readonly<Record<StatusFilter, string>>;
   readonly statusHeadings: Readonly<Record<'active' | 'done', string>>;
@@ -80,7 +80,7 @@ export const messages: Readonly<Record<Locale, Messages>> = {
     overviewLabel: 'Обзор',
     listsHeading: 'Списки',
     allTasks: 'Все задачи',
-    activeSrSuffix: ' активных',
+    activeSrSuffix: (count) => ` ${pluralRu(count, ['активная', 'активные', 'активных'])}`,
     categories: {
       personal: 'Личное',
       work: 'Работа',
@@ -152,6 +152,9 @@ export const messages: Readonly<Record<Locale, Messages>> = {
       if (total === 0) {
         return 'Добавьте первую, чтобы начать';
       }
+      if (percent === 0) {
+        return 'Ещё не начато';
+      }
       if (percent === 100) {
         return 'Отличная работа';
       }
@@ -194,7 +197,7 @@ export const messages: Readonly<Record<Locale, Messages>> = {
     overviewLabel: 'Overview',
     listsHeading: 'Lists',
     allTasks: 'All tasks',
-    activeSrSuffix: ' active',
+    activeSrSuffix: () => ' active',
     categories: {
       personal: 'Personal',
       work: 'Work',
@@ -264,6 +267,9 @@ export const messages: Readonly<Record<Locale, Messages>> = {
     progressNote(total, percent) {
       if (total === 0) {
         return 'Add one to begin';
+      }
+      if (percent === 0) {
+        return 'Not started yet';
       }
       if (percent === 100) {
         return 'Nicely done';
