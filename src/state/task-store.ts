@@ -45,6 +45,7 @@ export interface TaskStore {
   remove: (id: string) => void;
   undoRemove: () => void;
   dismissUndo: () => void;
+  syncFromStorage: () => void;
 }
 
 function withTasks(state: TaskState, tasks: Tasks): TaskState {
@@ -134,11 +135,10 @@ export function createTaskStore({
           return state;
         }
         const undoStack = state.undoStack.slice(0, -1);
-        const nextTop = undoStack[undoStack.length - 1] ?? null;
         return {
           ...state,
           tasks: restoreTask(state.tasks, latest),
-          undo: state.undo === null ? null : nextTop,
+          undo: null,
           undoStack,
         };
       });
@@ -146,6 +146,12 @@ export function createTaskStore({
 
     dismissUndo() {
       store.update((state) => (state.undo === null ? state : { ...state, undo: null }));
+    },
+
+    syncFromStorage() {
+      const next = loadTasks(storage);
+      persisted = next;
+      store.set({ tasks: next, undo: null, undoStack: [], storageError: false });
     },
   };
 }

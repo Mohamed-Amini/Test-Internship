@@ -20,7 +20,7 @@ export interface TaskFilter {
 export const defaultFilter: TaskFilter = { status: 'all', category: 'all', query: '' };
 
 export function normalizeText(value: string): string {
-  return value.toLocaleLowerCase().replace(/ё/g, 'е');
+  return value.toLowerCase().replace(/ё/g, 'е');
 }
 
 export function matchesQuery(title: string, rawQuery: string): boolean {

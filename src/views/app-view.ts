@@ -164,15 +164,35 @@ export function mountApp({
   slot(root, 'ring-main').append(mainRing.element);
   slot(root, 'ring-mobile').append(mobileRing.element);
 
-  const today = now();
   let renderedLocale: Locale | null = null;
+  let renderedDay = '';
+  let renderedHour = -1;
+
+  const syncClock = (currentLocale: Locale): void => {
+    const currentNow = now();
+    const day = isoDate(currentNow);
+    const hour = currentNow.getHours();
+    if (currentLocale !== renderedLocale || day !== renderedDay || hour !== renderedHour) {
+      renderedDay = day;
+      renderedHour = hour;
+      const date = slot(app, 'date');
+      date.setAttribute('datetime', day);
+      date.textContent = currentNow.toLocaleDateString(messages[currentLocale].dateLocale, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+      });
+      slot(app, 'greeting').textContent = greeting(hour, currentLocale);
+    }
+  };
 
   const render = (): void => {
     const restoreFocus = captureFocus(app);
     const currentLocale = locale.get();
+    syncClock(currentLocale);
     if (currentLocale !== renderedLocale) {
       renderedLocale = currentLocale;
-      renderStaticCopy(app, currentLocale, today);
+      renderStaticCopy(app, currentLocale, now());
       renderComposerLists(slots.composerLists, currentLocale);
     }
 
@@ -212,9 +232,22 @@ export function mountApp({
   const abort = new AbortController();
   bindInteractions({ app, tasks, filter, editing, locale, signal: abort.signal });
   const unmountToast = mountToast({ container: slot(root, 'toast'), tasks, locale });
+  app.ownerDocument.addEventListener(
+    'visibilitychange',
+    () => {
+      if (app.ownerDocument.visibilityState === 'visible') {
+        syncClock(locale.get());
+      }
+    },
+    { signal: abort.signal },
+  );
+  const clockTimer = setInterval(() => {
+    syncClock(locale.get());
+  }, 60_000);
 
   return () => {
     abort.abort();
+    clearInterval(clockTimer);
     unmountToast();
     subscriptions.forEach((unsubscribe) => {
       unsubscribe();
